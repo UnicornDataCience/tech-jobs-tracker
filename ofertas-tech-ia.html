@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofertas de Empleo · AI Engineer, Data & Python (España)</title>
+  <!-- Google Fonts: Geist, Geist Mono, Noto Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600&family=Geist:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --card-bg: #09090b;
+      --card-hover: #121214;
+      --border: #222226;
+      --border-hover: #333338;
+      --text: #ededed;
+      --text-muted: #888891;
+      --accent: #ffffff;
+      --accent-muted: #a1a1aa;
+      --tag-bg: #18181b;
+      --tag-border: #27272a;
+      --salary-color: #38bdf8;
+      --font-sans: 'Geist', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 3px 9px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #38bdf8;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+      max-width: 780px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 500;
+    }
+
+    .counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Job Card Grid */
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .job-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .job-card:hover {
+      background: var(--card-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .job-main {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--accent-muted);
+    }
+
+    .tag.ai {
+      border-color: #8b5cf640;
+      background: #4c1d9520;
+      color: #c4b5fd;
+    }
+
+    .tag.data {
+      border-color: #06b6d440;
+      background: #08334430;
+      color: #67e8f9;
+    }
+
+    .tag.portal-indeed {
+      border-color: #3b82f633;
+      color: #60a5fa;
+    }
+
+    .tag.portal-infojobs {
+      border-color: #f9731633;
+      color: #fb923c;
+    }
+
+    .tag.portal-tecno {
+      border-color: #10b98133;
+      color: #34d399;
+    }
+
+    .job-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .job-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .salary-badge {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--salary-color);
+      background: #0284c715;
+      border: 1px solid #0284c730;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .salary-badge.target {
+      color: #10b981;
+      background: #10b98115;
+      border-color: #10b98130;
+    }
+
+    .salary-badge.muted {
+      color: #71717a;
+      background: #18181b;
+      border-color: #27272a;
+    }
+
+    .apply-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      transition: all 0.15s ease;
+    }
+
+    .job-card:hover .apply-link {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    .apply-link svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    @media (max-width: 640px) {
+      .job-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .job-right {
+        align-items: flex-start;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+      }
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+    .nav-link.active {
+      color: #ffffff;
+      background: #18181b;
+      border-color: #3f3f46;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-link">Tech & IA (Junior)</a>
+      <a href="ofertas-tech-ia.html" class="nav-link active">Tech & IA (Mid / Senior)</a>
+      <a href="ofertas-vendedor.html" class="nav-link">Campañas Vendedor</a>
+    </nav>
+    <header>
+      <div class="status-badge">
+        <span class="status-dot"></span> Tech Talent Index · IA, Datos & Python
+      </div>
+      <h1>Ofertas de IA & Datos · España</h1>
+      <p class="subtitle">
+        Búsqueda especializada para perfiles de AI Engineer, Machine Learning, Data Science y Python Integraciones. Filtrado por Madrid, Barcelona, Andalucía y Remoto con salario objetivo (36k–50k+ €).
+      </p>
+    </header>
+
+    <div class="controls">
+      <div class="filter-tabs">
+        <button class="filter-btn active" onclick="filterJobs('all', this)">Todas</button>
+        <button class="filter-btn" onclick="filterJobs('ai-engineer', this)">AI Engineer & LLMs</button>
+        <button class="filter-btn" onclick="filterJobs('data-science', this)">Data & ML</button>
+        <button class="filter-btn" onclick="filterJobs('python-auto', this)">Python & Automatización</button>
+        <button class="filter-btn" onclick="filterJobs('remoto', this)">100% Remoto</button>
+      </div>
+      <div class="counter" id="jobCounter">14 ofertas destacadas</div>
+    </div>
+
+    <div class="job-list" id="jobContainer">
+      <!-- OFERTA 1: ROCHE -->
+      <a href="https://es.indeed.com/viewjob?jk=57737f48e31dbf73" target="_blank" class="job-card" data-category="ai-engineer">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag ai">AI Engineer · Agentic & genAI</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">AI Engineer (genAI & Agentic Solutions)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (Híbrido)</span>
+            <span class="meta-item">🏢 Roche</span>
+            <span class="meta-item">⚡ Python, LLMs, RAG, Multi-Agent, AWS/Azure</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">45.000 € – 55.000 € (Est.)</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 2: CAPITOLE -->
+      <a href="https://es.indeed.com/viewjob?jk=f7af544f4b7b0999" target="_blank" class="job-card" data-category="ai-engineer">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag ai">AI Engineer · LLM / RAG</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">AI Engineer (RAG & Modelos en Producción)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Barcelona</span>
+            <span class="meta-item">🏢 Capitole Consulting</span>
+            <span class="meta-item">⚡ Python, Azure, RAG, IDP, LLMs</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">42.000 € – 48.000 € (Est.)</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 3: ALVEA (INFOJOBS) -->
+      <a href="https://www.infojobs.net/madrid/ingeniero-ia-generativa-llm-rag/of-i9549ae1d914d13831dce06ea948554" target="_blank" class="job-card" data-category="ai-engineer">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag ai">IA Generativa</span>
+            <span class="tag portal-infojobs">InfoJobs</span>
+          </div>
+          <div class="job-title">Ingeniero/a IA Generativa – LLM & RAG</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (Híbrido)</span>
+            <span class="meta-item">🏢 Alvea Soluciones Tecnológicas</span>
+            <span class="meta-item">⚡ LLMs, RAG, LangChain, Python</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Rango 38.000 € – 46.000 €</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 4: BBVA -->
+      <a href="https://es.indeed.com/viewjob?jk=744691aa9792fcf5" target="_blank" class="job-card" data-category="ai-engineer">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag ai">Factoría Agéntica · CoE</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Developer Transformation & Enablement (Agentes de IA)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid</span>
+            <span class="meta-item">🏢 BBVA</span>
+            <span class="meta-item">⚡ Factoría de Agentes IA, Adopción, CoE</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">78.000 € / año</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 5: DURACELL -->
+      <a href="https://es.indeed.com/viewjob?jk=b1144da6213a1952" target="_blank" class="job-card" data-category="ai-engineer python-auto">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag ai">AI & Automation</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Senior Automation & AI Engineer (Agentforce & Slack)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Barcelona (Híbrido España)</span>
+            <span class="meta-item">🏢 Duracell</span>
+            <span class="meta-item">⚡ Agentes IA, Agentforce, Azure, APIs</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">45.000 € – 55.000 € (Est.)</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 6: TECNOEMPLEO DATA SCIENTIST -->
+      <a href="https://www.tecnoempleo.com/data-scientist-consultor-data-michael-page/azure-aws/rf-da6518caf26e33720d4e" target="_blank" class="job-card" data-category="data-science remoto">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag data">Data Scientist / Consultoría</span>
+            <span class="tag portal-tecno">Tecnoempleo</span>
+          </div>
+          <div class="job-title">Data Scientist / Consultor Data (Azure / AWS)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 100% Remoto (España)</span>
+            <span class="meta-item">🏢 Michael Page</span>
+            <span class="meta-item">⚡ Python, Machine Learning, AWS, Azure</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">40.000 € – 48.000 €</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 7: TECNOEMPLEO ARQUITECTO IA REMOTO -->
+      <a href="https://www.tecnoempleo.com/arquitecto-plataforma-ia-serem/aws-azure/rf-472c10628200b3c13641" target="_blank" class="job-card" data-category="ai-engineer remoto">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag ai">Arquitectura IA</span>
+            <span class="tag portal-tecno">Tecnoempleo</span>
+          </div>
+          <div class="job-title">Arquitecto/a de Plataforma IA</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 100% Remoto</span>
+            <span class="meta-item">🏢 Serem</span>
+            <span class="meta-item">⚡ AWS, Azure, MLOps, Plataformas IA</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">45.000 € – 55.000 €</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 8: KYNDRYL -->
+      <a href="https://es.indeed.com/viewjob?jk=16f5c8accdf5486a" target="_blank" class="job-card" data-category="ai-engineer">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag ai">Consultoría IA · Advisory</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">AI Manager Technology Advisor</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (Híbrido)</span>
+            <span class="meta-item">🏢 Kyndryl</span>
+            <span class="meta-item">⚡ Generative & Agentic AI, MLOps, Azure/AWS</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">48.000 € – 55.000 € (Est.)</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 9: TECNOEMPLEO PYTHON INTEGRACIONES -->
+      <a href="https://www.tecnoempleo.com/desarrollador-pyhton-integraciones-michael-page/talend-etl/rf-72c21d6e9248e3b11149" target="_blank" class="job-card" data-category="python-auto">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag data">Python & Integraciones</span>
+            <span class="tag portal-tecno">Tecnoempleo</span>
+          </div>
+          <div class="job-title">Desarrollador Python – Integraciones y ETL</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Barcelona (Híbrido)</span>
+            <span class="meta-item">🏢 Michael Page</span>
+            <span class="meta-item">⚡ Python, APIs REST, Microservicios</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">38.000 € – 44.000 €</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 10: GMV BIG DATA & ML -->
+      <a href="https://www.tecnoempleo.com/ingeniero-big-data-gmv/python-machine-learning/rf-a94f1ab1d29693a71849" target="_blank" class="job-card" data-category="data-science">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag data">Big Data & ML</span>
+            <span class="tag portal-tecno">Tecnoempleo</span>
+          </div>
+          <div class="job-title">Ingeniero/a Big Data & Machine Learning</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (Tres Cantos / Híbrido)</span>
+            <span class="meta-item">🏢 GMV</span>
+            <span class="meta-item">⚡ Python, Spark, ML, Cloud</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">36.000 € – 42.000 €</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 11: SEVILLA DEVELOPER AUTOMATION -->
+      <a href="https://www.infojobs.net/sevilla/developer-analyst-calidad-software-automatizacion-remoto/of-i773ed85b914445a0548f127a15d9e8" target="_blank" class="job-card" data-category="python-auto remoto">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag data">Automatización</span>
+            <span class="tag portal-infojobs">InfoJobs</span>
+          </div>
+          <div class="job-title">Developer Analyst – Software & Automatización</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Sevilla / 100% Teletrabajo</span>
+            <span class="meta-item">🏢 eXperience Ingeniería</span>
+            <span class="meta-item">⚡ Automatización, APIs, Python</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">30.000 € – 36.000 € / año</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 12: DATA ENGINEER AIRFLOW -->
+      <a href="https://www.tecnoempleo.com/data-engineer-python-spark-airflow-grupo-ns/apache-airflow/rf-7084174c32ad53052c4c" target="_blank" class="job-card" data-category="data-science remoto">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag data">Data Engineering</span>
+            <span class="tag portal-tecno">Tecnoempleo</span>
+          </div>
+          <div class="job-title">Data Engineer Python / Spark / Airflow</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 100% Remoto</span>
+            <span class="meta-item">🏢 Grupo NS</span>
+            <span class="meta-item">⚡ Python, Airflow, Spark, SQL</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">38.000 € – 45.000 €</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 13: TECHNICA AI ENGINEER -->
+      <a href="https://es.indeed.com/viewjob?jk=e0e668989eb64309" target="_blank" class="job-card" data-category="ai-engineer">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag ai">Generative AI</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">AI Engineer (Generative AI, LangChain & LLMs)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 España (Híbrido)</span>
+            <span class="meta-item">🏢 Technica Engineering</span>
+            <span class="meta-item">⚡ LLMs, LangChain, HuggingFace, PyTorch</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">38.000 € – 45.000 € (Est.)</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 14: NIELSENIQ BI & MARKETING -->
+      <a href="https://es.indeed.com/viewjob?jk=af8c2bc1efae4631" target="_blank" class="job-card" data-category="data-science">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag data">Data & AI Product</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Senior Manager, Business Intelligence & Data Science</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (Híbrido)</span>
+            <span class="meta-item">🏢 NielsenIQ</span>
+            <span class="meta-item">⚡ Analytics, Modelos MMM, IA aplicada</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">55.300 € – 60.000 € / año</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <footer>
+      <div>Fuentes: Indeed (`kaix`), Tecnoempleo (`nomad-agent`) e InfoJobs</div>
+      <div>Perfil: AI Engineer · Data Scientist · Python con IA</div>
+    </footer>
+  </div>
+
+  <script>
+    function filterJobs(category, element) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      element.classList.add('active');
+
+      const cards = document.querySelectorAll('.job-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const categories = card.getAttribute('data-category');
+        if (category === 'all' || categories.includes(category)) {
+          card.style.display = 'grid';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('jobCounter').textContent = `${visibleCount} ofertas encontradas`;
+    }
+  </script>
+</body>
+</html>

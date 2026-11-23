@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofertas de Vendedor en Madrid · Black Friday, Navidad y Fines de Semana</title>
+  <!-- Google Fonts: Geist, Geist Mono, Noto Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600&family=Geist:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --card-bg: #09090b;
+      --card-hover: #121214;
+      --border: #222226;
+      --border-hover: #333338;
+      --text: #ededed;
+      --text-muted: #888891;
+      --accent: #ffffff;
+      --accent-muted: #a1a1aa;
+      --tag-bg: #18181b;
+      --tag-border: #27272a;
+      --salary-color: #38bdf8;
+      --font-sans: 'Geist', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 3px 9px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+      max-width: 720px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 500;
+    }
+
+    .counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Job Card Grid */
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .job-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .job-card:hover {
+      background: var(--card-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .job-main {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--accent-muted);
+    }
+
+    .tag.campaign {
+      border-color: #3b82f640;
+      background: #1e3a8a20;
+      color: #93c5fd;
+    }
+
+    .tag.portal-infojobs {
+      border-color: #f9731633;
+      color: #fb923c;
+    }
+
+    .tag.portal-indeed {
+      border-color: #3b82f633;
+      color: #60a5fa;
+    }
+
+    .job-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .job-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .salary-badge {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--salary-color);
+      background: #0284c715;
+      border: 1px solid #0284c730;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .salary-badge.muted {
+      color: #71717a;
+      background: #18181b;
+      border-color: #27272a;
+    }
+
+    .apply-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      transition: all 0.15s ease;
+    }
+
+    .job-card:hover .apply-link {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    .apply-link svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    @media (max-width: 640px) {
+      .job-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .job-right {
+        align-items: flex-start;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+      }
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+    .nav-link.active {
+      color: #ffffff;
+      background: #18181b;
+      border-color: #3f3f46;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-link">Tech & IA (Junior)</a>
+      <a href="ofertas-tech-ia.html" class="nav-link">Tech & IA (Mid / Senior)</a>
+      <a href="ofertas-vendedor.html" class="nav-link active">Campañas Vendedor</a>
+    </nav>
+    <header>
+      <div class="status-badge">
+        <span class="status-dot"></span> Apify · Ofertas en Madrid publicadas esta semana
+      </div>
+      <h1>Vendedor / Dependiente · Madrid</h1>
+      <p class="subtitle">
+        Selección filtrada de vacantes en Madrid para campañas de Black Friday, Navidad y fines de semana. Extraídas en tiempo real con Apify (InfoJobs & Indeed).
+      </p>
+    </header>
+
+    <div class="controls">
+      <div class="filter-tabs">
+        <button class="filter-btn active" onclick="filterJobs('all', this)">Todas (Madrid)</button>
+        <button class="filter-btn" onclick="filterJobs('black-friday', this)">Black Friday</button>
+        <button class="filter-btn" onclick="filterJobs('navidad', this)">Navidad</button>
+        <button class="filter-btn" onclick="filterJobs('fin-de-semana', this)">Fines de semana</button>
+      </div>
+      <div class="counter" id="jobCounter">22 ofertas encontradas</div>
+    </div>
+
+    <div class="job-list" id="jobContainer">
+      <!-- BLACK FRIDAY (MADRID) -->
+      <a href="https://www.infojobs.net/madrid/vendedor-con-sin-experiencia-campana-black-friday-soloptical-plenilunio-desde-16-hasta-30-noviembre-40-horas-semanales/of-i8a2dc919304d79953ec374eefe3848" target="_blank" class="job-card" data-category="black-friday">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Black Friday</span>
+            <span class="tag portal-infojobs">InfoJobs</span>
+          </div>
+          <div class="job-title">Vendedor/a Soloptical Plenilunio (40h semanales)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (C.C. Plenilunio)</span>
+            <span class="meta-item">🏢 Soloptical</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Según convenio retail</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=308a1d721f1e1196" target="_blank" class="job-card" data-category="black-friday">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Black Friday</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a Black Friday Parquesur</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Leganés (Madrid)</span>
+            <span class="meta-item">🏢 Mango</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Retribución flex + desc</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/ampliamos-equipo-ventas-para-blackfriday-navidad-mm-plaza-del-carmen/of-i960b0616984c82b3f88365e6c7c620" target="_blank" class="job-card" data-category="black-friday navidad">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Black Friday / Navidad</span>
+            <span class="tag portal-infojobs">InfoJobs</span>
+          </div>
+          <div class="job-title">Ampliamos equipo ventas Black Friday y Navidad – MM Plaza del Carmen</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid Centro</span>
+            <span class="meta-item">🏢 MediaMarkt</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Convenio grandes almacenes</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/promotor-tecnologia-black-friday/of-ie6af11006b4570a67fc0b16c32adfc" target="_blank" class="job-card" data-category="black-friday">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Black Friday</span>
+            <span class="tag portal-infojobs">InfoJobs</span>
+          </div>
+          <div class="job-title">Promotor/a de Tecnología – Venta Black Friday</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid</span>
+            <span class="meta-item">🏢 Randstad / Tech</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">450 € – 750 € / mes</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/parla/vendedor-con-sin-experiencia-campana-black-friday-ferial-desde-16-hasta-30-noviembre-40-horas-semanales/of-i65ba73058444cbb7b6f4312f26c11a" target="_blank" class="job-card" data-category="black-friday">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Black Friday</span>
+            <span class="tag portal-infojobs">InfoJobs</span>
+          </div>
+          <div class="job-title">Vendedor/a Campaña Black Friday El Ferial (40h)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Parla (Madrid)</span>
+            <span class="meta-item">🏢 Soloptical</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Según convenio retail</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/getafe/dependiente-corner-eci-bercial-25-horas-semana.-campana-black-friday-navidad/of-ifbb36317224a7bbde368cf507fd3a4" target="_blank" class="job-card" data-category="black-friday navidad">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Black Friday / Navidad</span>
+            <span class="tag portal-infojobs">InfoJobs</span>
+          </div>
+          <div class="job-title">Dependiente/a Córner ECI El Bercial (25h) – Black Friday & Navidad</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Getafe (Madrid)</span>
+            <span class="meta-item">🏢 Córner ECI</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Convenio grandes almacenes</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/alcorcon/vendedor-con-sin-experiencia-campana-black-friday-tres-aguas-desde-16-hasta-30-noviembre-30-horas-semanales/of-iad93d0c6eb4e888ad14ea1e8ffdf9a" target="_blank" class="job-card" data-category="black-friday">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Black Friday</span>
+            <span class="tag portal-infojobs">InfoJobs</span>
+          </div>
+          <div class="job-title">Vendedor/a Campaña Black Friday Tres Aguas (30h)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Alcorcón (Madrid)</span>
+            <span class="meta-item">🏢 Soloptical</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Según convenio retail</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- NAVIDAD (MADRID) -->
+      <a href="https://es.indeed.com/viewjob?jk=4293948165c4c84f" target="_blank" class="job-card" data-category="navidad">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Navidad</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Ayudante de Dependiente/a Boutique de Lujo – Campaña Navidad</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid Centro</span>
+            <span class="meta-item">🏢 Triangle Solutions</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">18.000 € / año</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=58166867e36d91e5" target="_blank" class="job-card" data-category="navidad">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Navidad</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a 20h The North Face – Campaña Navidad Princesa</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (Princesa)</span>
+            <span class="meta-item">🏢 VF Corporation</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Convenio grandes almacenes</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=c688cfc3e8c47773" target="_blank" class="job-card" data-category="navidad">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Navidad</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a 24h Eastpak – Princesa (Campaña Navidad)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (Princesa)</span>
+            <span class="meta-item">🏢 VF Corporation</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Según convenio VF</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=cb6ec6e04bec62b4" target="_blank" class="job-card" data-category="navidad">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Navidad</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a 30h Eastpak – Goya (Campaña Navidad)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (Goya / Salamanca)</span>
+            <span class="meta-item">🏢 VF Corporation</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Según convenio grandes almacenes</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=9c10ebb95f99adde" target="_blank" class="job-card" data-category="navidad">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Navidad</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedores/as a 20h The North Face – Las Rozas Village</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Las Rozas de Madrid</span>
+            <span class="meta-item">🏢 VF Corporation</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Convenio retail + incentivos</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=575ea1c58e1c1316" target="_blank" class="job-card" data-category="navidad">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Navidad</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a 16h Timberland – Pozuelo (Campaña Navidad)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Pozuelo de Alarcón (Madrid)</span>
+            <span class="meta-item">🏢 Timberland / VF</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Convenio grandes almacenes</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=7bd018f30f13cb8e" target="_blank" class="job-card" data-category="navidad">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Navidad</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a Moda Kiabi Rivas Futura (Campaña Navidad 24h)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Rivas-Vaciamadrid (Madrid)</span>
+            <span class="meta-item">🏢 Kiabi</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">25% Dto + Retribución flex</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=034cec4d9b595bc7" target="_blank" class="job-card" data-category="navidad">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Navidad</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a 20h Timberland – Alcalá de Henares</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Alcalá de Henares (Madrid)</span>
+            <span class="meta-item">🏢 VF Corporation</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Según convenio</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- FINES DE SEMANA (MADRID) -->
+      <a href="https://es.indeed.com/viewjob?jk=207d0d718d21c02d" target="_blank" class="job-card" data-category="fin-de-semana">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Fines de semana</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a Obrador Artesanal (Fines de semana y festivos)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid Centro</span>
+            <span class="meta-item">🏢 Pan.Delirio</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">17.000 € – 18.000 € / año</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=2cd80feb6c8ad45c" target="_blank" class="job-card" data-category="fin-de-semana">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Fines de semana</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a Moda Hunkemöller (30h Fines de Semana)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Arroyomolinos (Madrid - Xanadú)</span>
+            <span class="meta-item">🏢 Hunkemöller</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">12.782 € / año + pluses</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=682b0963b6ec953e" target="_blank" class="job-card" data-category="fin-de-semana">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Fines de semana</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a Pintura Indefinido (22h Fines de Semana)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 San Sebastián de los Reyes (Madrid)</span>
+            <span class="meta-item">🏢 Leroy Merlin</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">Fijo + Participación beneficios</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=b69010e84e8a9dca" target="_blank" class="job-card" data-category="fin-de-semana">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Fines de semana</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a Deportes de Montaña – Fines de semana</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (López de Hoyos)</span>
+            <span class="meta-item">🏢 Decathlon</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">Accionariado + Seguro</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=9afc4cc076c560ef" target="_blank" class="job-card" data-category="fin-de-semana">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Fines de semana</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a Deportes Nieve Jornada Parcial – Fines de semana</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Leganés (Madrid)</span>
+            <span class="meta-item">🏢 Decathlon</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">Beneficios Decathlon</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=946fd651c9795ef7" target="_blank" class="job-card" data-category="fin-de-semana">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Fines de semana</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a Deportes de Agua – Tardes y Fines de semana</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 San Sebastián de los Reyes (Madrid)</span>
+            <span class="meta-item">🏢 Decathlon</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">Beneficios Decathlon</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=21dbd23fd388bb11" target="_blank" class="job-card" data-category="fin-de-semana">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag campaign">Fines de semana</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Vendedor/a Deportista Ciclismo – Fines de semana</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Alcorcón (Madrid)</span>
+            <span class="meta-item">🏢 Decathlon</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">Beneficios Decathlon</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <footer>
+      <div>Extraído con Apify · Filtro exclusivo: Madrid (Comunidad de Madrid)</div>
+      <div>Noviembre 2026</div>
+    </footer>
+  </div>
+
+  <script>
+    function filterJobs(category, element) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      element.classList.add('active');
+
+      const cards = document.querySelectorAll('.job-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const categories = card.getAttribute('data-category');
+        if (category === 'all' || categories.includes(category)) {
+          card.style.display = 'grid';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('jobCounter').textContent = `${visibleCount} ofertas encontradas`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofertas Junior · AI, Datos & Software (España)</title>
+  <!-- Google Fonts: Geist, Geist Mono, Noto Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600&family=Geist:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --card-bg: #09090b;
+      --card-hover: #121214;
+      --border: #222226;
+      --border-hover: #333338;
+      --text: #ededed;
+      --text-muted: #888891;
+      --accent: #ffffff;
+      --accent-muted: #a1a1aa;
+      --tag-bg: #18181b;
+      --tag-border: #27272a;
+      --salary-color: #38bdf8;
+      --font-sans: 'Geist', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a855f7;
+      background: rgba(168, 85, 247, 0.08);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      padding: 3px 9px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #a855f7;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #a855f7;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+      max-width: 780px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 500;
+    }
+
+    .counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Job Card Grid */
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .job-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .job-card:hover {
+      background: var(--card-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .job-main {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--accent-muted);
+    }
+
+    .tag.level {
+      border-color: #a855f740;
+      background: #581c8720;
+      color: #d8b4fe;
+    }
+
+    .tag.category {
+      border-color: #06b6d440;
+      background: #08334430;
+      color: #67e8f9;
+    }
+
+    .tag.portal-indeed {
+      border-color: #3b82f633;
+      color: #60a5fa;
+    }
+
+    .tag.portal-infojobs {
+      border-color: #f9731633;
+      color: #fb923c;
+    }
+
+    .tag.portal-tecno {
+      border-color: #10b98133;
+      color: #34d399;
+    }
+
+    .job-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .job-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .salary-badge {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--salary-color);
+      background: #0284c715;
+      border: 1px solid #0284c730;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .salary-badge.target {
+      color: #10b981;
+      background: #10b98115;
+      border-color: #10b98130;
+    }
+
+    .salary-badge.muted {
+      color: #71717a;
+      background: #18181b;
+      border-color: #27272a;
+    }
+
+    .apply-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      transition: all 0.15s ease;
+    }
+
+    .job-card:hover .apply-link {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    .apply-link svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    @media (max-width: 640px) {
+      .job-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .job-right {
+        align-items: flex-start;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+      }
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+    .nav-link.active {
+      color: #ffffff;
+      background: #18181b;
+      border-color: #3f3f46;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-link active">Tech & IA (Junior)</a>
+      <a href="ofertas-tech-ia.html" class="nav-link">Tech & IA (Mid / Senior)</a>
+      <a href="ofertas-vendedor.html" class="nav-link">Campañas Vendedor</a>
+    </nav>
+    <header>
+      <div class="status-badge">
+        <span class="status-dot"></span> Junior & Mid-Entry Tech Index
+      </div>
+      <h1>Puestos Junior · IA, Datos & Software</h1>
+      <p class="subtitle">
+        Oportunidades profesionales de nivel Junior (0 a 3 años de experiencia) en Inteligencia Artificial, Ciencia de Datos, Automatización y Desarrollo de Software en España.
+      </p>
+    </header>
+
+    <div class="controls">
+      <div class="filter-tabs">
+        <button class="filter-btn active" onclick="filterJobs('all', this)">Todas</button>
+        <button class="filter-btn" onclick="filterJobs('ai-ml', this)">IA & Inferencia</button>
+        <button class="filter-btn" onclick="filterJobs('data-analytics', this)">Data & Analytics</button>
+        <button class="filter-btn" onclick="filterJobs('software-auto', this)">Software & Automatización</button>
+        <button class="filter-btn" onclick="filterJobs('remoto', this)">100% Remoto</button>
+      </div>
+      <div class="counter" id="jobCounter">14 ofertas encontradas</div>
+    </div>
+
+    <div class="job-list" id="jobContainer">
+      <!-- OFERTA 1: ELI LILLY -->
+      <a href="https://es.indeed.com/viewjob?jk=21dabbea26cdff67" target="_blank" class="job-card" data-category="software-auto">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">Automatización Industrial / IT</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Ingeniero/a de Automatización Jr</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Alcobendas (Madrid)</span>
+            <span class="meta-item">🏢 Eli Lilly</span>
+            <span class="meta-item">⚡ Sistemas automáticos, scripting, control</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">37.590 € – 88.510 € / año</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 2: OPENCHIP -->
+      <a href="https://es.indeed.com/viewjob?jk=b157f09f5024828f" target="_blank" class="job-card" data-category="ai-ml">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">AI Inference & Compilers</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Junior Engineer — RISC-V Compiler, Firmware & AI Inference</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Barcelona</span>
+            <span class="meta-item">🏢 Openchip & Software Technologies</span>
+            <span class="meta-item">⚡ Inferencia IA, Firmware, Python/C++</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">32.000 € – 38.000 € (Est.)</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 3: VEOLIA -->
+      <a href="https://es.indeed.com/viewjob?jk=0ee61a0f9c1cdd1c" target="_blank" class="job-card" data-category="ai-ml data-analytics">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">Data Science & Agentforce</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Data Analyst / Data Scientist Junior</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Barcelona (Aigües de Barcelona)</span>
+            <span class="meta-item">🏢 Veolia España</span>
+            <span class="meta-item">⚡ Snowflake, Agentforce, Python, SQL</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">30.000 € – 36.000 € (Est.)</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 4: JUNIOR SOFTWARE ENGINEER BARCELONA -->
+      <a href="https://es.indeed.com/viewjob?jk=ff1c96d271e17c74" target="_blank" class="job-card" data-category="software-auto">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">Backend & APIs</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Junior Software Engineer (Order Management & APIs)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Barcelona (Híbrido)</span>
+            <span class="meta-item">🏢 Product and Technology</span>
+            <span class="meta-item">⚡ Python / Java, Microservicios, Cloud</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">35.000 € – 40.000 € / año</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 5: VODAFONE -->
+      <a href="https://es.indeed.com/viewjob?jk=6eb17ded05279953" target="_blank" class="job-card" data-category="software-auto remoto">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">Soluciones Tech & Preventa</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Preventa Técnica / Soluciones IT Junior</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Híbrido / Remoto España</span>
+            <span class="meta-item">🏢 Vodafone</span>
+            <span class="meta-item">⚡ Consultoría técnica, cloud, arquitecturas</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">32.000 € + 25% incentivos</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 6: FERROVIAL ANALISTA DE DATOS JUNIOR -->
+      <a href="https://es.indeed.com/viewjob?jk=b6b87130083af8a3" target="_blank" class="job-card" data-category="data-analytics">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">Data Analytics & Automatización</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Analista de Datos Junior – Power Platform & Python</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid</span>
+            <span class="meta-item">🏢 Ferrovial Construction</span>
+            <span class="meta-item">⚡ SQL, Power BI, Python, Dataverse</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">28.000 € – 35.000 € (Est.)</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 7: BAYWA R.E. -->
+      <a href="https://es.indeed.com/viewjob?jk=21d1fc815cd26435" target="_blank" class="job-card" data-category="data-analytics">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">Data & Predictive Analytics</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Junior Performance Analyst (Python, SQL & Azure)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Barcelona</span>
+            <span class="meta-item">🏢 BayWa r.e.</span>
+            <span class="meta-item">⚡ Python, Databricks, Azure pipelines, APIs</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">30.000 € – 36.000 € (Est.)</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 8: AUBAY JUNIOR DATA ENGINEER -->
+      <a href="https://www.infojobs.net/barcelona/junior-data-engineer-con-ingles-avanzado/of-ic44787a7bb4cf6863561c6ff06d12a" target="_blank" class="job-card" data-category="data-analytics">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">Data Engineering</span>
+            <span class="tag portal-infojobs">InfoJobs</span>
+          </div>
+          <div class="job-title">Junior Data Engineer (con Inglés Avanzado)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Barcelona (Híbrido)</span>
+            <span class="meta-item">🏢 Aubay</span>
+            <span class="meta-item">⚡ Pipelines ETL, SQL, Python, Big Data</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Convenio consultoría tech</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 9: EXTERIOR AESA AI SPECIALIST JUNIOR -->
+      <a href="https://www.infojobs.net/barcelona/ai-specialist-junior-developer/of-i96c02bdd5f4dfe870f874647d6c156" target="_blank" class="job-card" data-category="ai-ml">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">AI Development</span>
+            <span class="tag portal-infojobs">InfoJobs</span>
+          </div>
+          <div class="job-title">AI Specialist Junior Developer</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Barcelona (Híbrido)</span>
+            <span class="meta-item">🏢 Exterior AESA</span>
+            <span class="meta-item">⚡ Integración modelos IA, Python, APIs</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">25.000 € / año</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 10: SOPRA STERIA DATA JUNIOR -->
+      <a href="https://www.infojobs.net/madrid/data-junior-con-frances/of-i8c0ca5d50b4995bdafba0f0e425bd6" target="_blank" class="job-card" data-category="data-analytics">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">Data Analytics</span>
+            <span class="tag portal-infojobs">InfoJobs</span>
+          </div>
+          <div class="job-title">Data Junior (con Francés)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (Híbrido)</span>
+            <span class="meta-item">🏢 Sopra Steria</span>
+            <span class="meta-item">⚡ Gestión de datos, SQL, reporting</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">26.000 € – 32.000 € (Est.)</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 11: DEVSECOPS JUNIOR REMOTO -->
+      <a href="https://www.tecnoempleo.com/tecnico-devsecops-junior-7-30-15-30h-grupo-digital/pipelines-ci-cd-github-/rf-b71912852251c34e3749" target="_blank" class="job-card" data-category="software-auto remoto">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">DevSecOps & CI/CD</span>
+            <span class="tag portal-tecno">Tecnoempleo</span>
+          </div>
+          <div class="job-title">Técnico/a DevSecOps Junior (Pipelines CI/CD)</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 100% Remoto</span>
+            <span class="meta-item">🏢 Grupo Digital</span>
+            <span class="meta-item">⚡ GitHub Actions, CI/CD, automatización</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">28.000 € – 33.000 €</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 12: FEVERUP DATA ANALYST JUNIOR -->
+      <a href="https://es.indeed.com/viewjob?jk=0dfffd1d91fd9d7c" target="_blank" class="job-card" data-category="data-analytics">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">People & Operations Analytics</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Junior People Operations Data Analyst</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (Híbrido)</span>
+            <span class="meta-item">🏢 FeverUp</span>
+            <span class="meta-item">⚡ SQL, Python, análisis cuantitativo</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">30.000 € – 36.000 € (Est.)</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 13: GLOVO JUNIOR BACKEND -->
+      <a href="https://es.indeed.com/viewjob?jk=41e963b10140f067" target="_blank" class="job-card" data-category="software-auto">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">Backend Development</span>
+            <span class="tag portal-indeed">Indeed</span>
+          </div>
+          <div class="job-title">Junior Backend Engineer</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Barcelona</span>
+            <span class="meta-item">🏢 Glovo</span>
+            <span class="meta-item">⚡ Microservicios, APIs, Cloud</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">32.000 € – 38.000 € (Est.)</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- OFERTA 14: MICHAEL PAGE PROJECT MANAGER JUNIOR DATA -->
+      <a href="https://www.tecnoempleo.com/project-manager-junior-data-michael-page/excel-sql/rf-add5192ba2e9436fea44" target="_blank" class="job-card" data-category="data-analytics">
+        <div class="job-main">
+          <div class="job-tags">
+            <span class="tag level">Junior</span>
+            <span class="tag category">Data Management & PM</span>
+            <span class="tag portal-tecno">Tecnoempleo</span>
+          </div>
+          <div class="job-title">Project Manager Junior Data</div>
+          <div class="job-meta">
+            <span class="meta-item">📍 Madrid (Híbrido)</span>
+            <span class="meta-item">🏢 Michael Page</span>
+            <span class="meta-item">⚡ SQL, modelado de datos, reporting</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge target">30.000 € – 35.000 €</span>
+          <span class="apply-link">
+            Ver oferta
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <footer>
+      <div>Fuentes: Indeed (`kaix`), Tecnoempleo (`nomad-agent`) e InfoJobs</div>
+      <div>Puestos Junior (0–3 años exp.) · IA, Datos y Desarrollo</div>
+    </footer>
+  </div>
+
+  <script>
+    function filterJobs(category, element) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      element.classList.add('active');
+
+      const cards = document.querySelectorAll('.job-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const categories = card.getAttribute('data-category');
+        if (category === 'all' || categories.includes(category)) {
+          card.style.display = 'grid';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('jobCounter').textContent = `${visibleCount} ofertas encontradas`;
+    }
+  </script>
+</body>
+</html>
