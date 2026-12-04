@@ -15,10 +15,12 @@ OUT_DIR = os.path.join(os.path.dirname(__file__), "data")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
-def extract_email(text: str) -> str:
+def extract_email(text: Any) -> str:
     """Extract the first email address found in a job description, if any."""
     if not text:
         return ""
+    if not isinstance(text, str):
+        text = json.dumps(text, ensure_ascii=False)
     match = re.search(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", text)
     return match.group(0) if match else ""
 
@@ -74,7 +76,7 @@ def main() -> None:
     }
     run_actor("kaix~indeed-scraper", indeed_tech_payload, "indeed_tech_24h")
 
-    # 2. TecnoEmpleo (last 24h)
+    # 2. TecnoEmpleo
     tecnoempleo_payload = {
         "queries": [
             "AI engineer",
@@ -85,7 +87,6 @@ def main() -> None:
             "LLM",
         ],
         "locations": ["Madrid", "Barcelona"],
-        "postedWithin": "1",
         "maxItems": 25,
         "dedupe": True,
     }
