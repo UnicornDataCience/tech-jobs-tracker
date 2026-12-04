@@ -66,7 +66,7 @@ def main() -> None:
         '"integración de datos" OR "ETL" OR "API REST")'
     )
     indeed_tech_payload = {
-        "country": "es",
+        "country": "ES",
         "query": f"junior {tech_keywords}",
         "location": "España",
         "fromage": "1",
@@ -74,9 +74,33 @@ def main() -> None:
     }
     run_actor("kaix~indeed-scraper", indeed_tech_payload, "indeed_tech_24h")
 
-    # 2. Vendedor Campaña Navidad Madrid (recent)
+    # 2. TecnoEmpleo (last 24h)
+    tecnoempleo_payload = {
+        "queries": [
+            "AI engineer",
+            "Data engineer",
+            "Data scientist",
+            "Backend",
+            "Machine learning",
+            "LLM",
+        ],
+        "locations": ["Madrid", "Barcelona"],
+        "postedWithin": "1",
+        "maxItems": 25,
+        "dedupe": True,
+    }
+    run_actor("nomad-agent~tecnoempleo-scraper", tecnoempleo_payload, "tecnoempleo_tech_24h")
+
+    # 3. InfoJobs (recent)
+    infojobs_payload = {
+        "query": "AI engineer OR Data engineer OR Backend",
+        "maxItems": 20,
+    }
+    run_actor("igolaizola~infojobs-scraper", infojobs_payload, "infojobs_tech")
+
+    # 4. Vendedor Campaña Navidad Madrid (recent)
     indeed_navidad_payload = {
-        "country": "es",
+        "country": "ES",
         "query": "vendedor navidad",
         "location": "Madrid",
         "fromage": "3",
