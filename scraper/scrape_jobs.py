@@ -53,13 +53,24 @@ def run_actor(actor_id: str, payload: Dict[str, Any], name: str) -> List[Dict[st
 
 
 def main() -> None:
-    # 1. Junior AI / Data / Integracion de datos (last 24h)
+    # 1. Junior AI / Data / Backend / Integracion de datos (last 24h)
+    tech_keywords = (
+        '("backend" OR "data engineer" OR "ingeniero de datos" OR '
+        '"data scientist" OR "científico de datos" OR '
+        '"data analyst" OR "analista de datos" OR '
+        '"inteligencia artificial" OR "IA" OR "machine learning" OR '
+        '"AI engineer" OR "ingeniero de IA" OR '
+        '"AI developer" OR "desarrollador IA" OR '
+        '"LLM engineer" OR "ingeniero de LLM" OR '
+        '"ML engineer" OR "ingeniero ML" OR '
+        '"integración de datos" OR "ETL" OR "API REST")'
+    )
     indeed_tech_payload = {
         "country": "es",
-        "query": 'junior (AI OR IA OR "Data Engineer" OR "Integracion de datos" OR ETL OR "API REST" OR Python)',
+        "query": f"junior {tech_keywords}",
         "location": "España",
         "fromage": "1",
-        "maxItems": 20,
+        "maxItems": 25,
     }
     run_actor("kaix~indeed-scraper", indeed_tech_payload, "indeed_tech_24h")
 
