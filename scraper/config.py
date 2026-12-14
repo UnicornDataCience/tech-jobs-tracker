@@ -1,0 +1,309 @@
+"""Configuración de la búsqueda: perfiles, ubicaciones y límites de Apify.
+
+Todo lo que define *qué* buscamos vive aquí. Para ajustar la búsqueda
+(añadir una palabra clave, cambiar la prioridad de una ciudad, gastar más o
+menos créditos de Apify) basta con tocar este archivo.
+
+Las expresiones regulares se aplican sobre texto en minúsculas y SIN tildes
+(ver ``core.normalize``), así que escríbelas sin acentos: "implantacion",
+no "implantación".
+"""
+
+# ---------------------------------------------------------------------------
+# Perfiles objetivo
+# ---------------------------------------------------------------------------
+# El orden de CLASSIFY_ORDER importa: una oferta se asigna al PRIMER perfil
+# cuyo filtro encaje. Va de lo más específico a lo más genérico, de modo que
+# un "Data Engineer GenAI" cae en IA aplicada y no en Data Engineer.
+
+PROFILES = {
+    "integracion": {
+        "label": "Integración de datos",
+        "description": "Integration consultant, integraciones de datos, iPaaS, ETL",
+        # Sintaxis de búsqueda avanzada de Indeed: title:(...) busca solo en el título.
+        "indeed_keyword": (
+            'title:("integration consultant" or "consultor de integracion" or '
+            '"consultor de integraciones" or "consultora de integraciones" or '
+            '"integration engineer" or "integration specialist" or "integration developer" or '
+            '"integracion de datos" or "integración de datos" or "data integration" or '
+            '"integraciones" or mulesoft or boomi)'
+        ),
+        "infojobs_queries": ["integraciones"],
+        "tecnoempleo_queries": ["integration consultant", "integration engineer", "integraciones", "integración de datos"],
+        # Título que identifica el perfil.
+        "title_regex": (
+            r"integra(cion|ciones|tion|tions|dor|dora)\b|\betl\b|\bipaas\b|"
+            r"mulesoft|boomi|tibco|middleware|\bsap (pi|po|cpi)\b|\besb\b"
+        ),
+        # "Integración" también aparece en puestos que no nos interesan
+        # (integración social, integración de hardware...).
+        "exclude_title_regex": (
+            r"social|laboral|educa|sanitari|vuelo|\brf\b|radiofrecuencia|electr|hardware|"
+            r"prototipo|mecanic|avionic|satelit|ensayos|\batm\b|antena|radar|vehicul|"
+            r"automocion|montaje|obra"
+        ),
+        # Y exigimos contexto de software o datos en el título o la descripción.
+        "context_regex": (
+            r"\b(datos|data|apis?|rest|software|aplicaciones|applications|edi|salesforce|sap|"
+            r"erp|crm|cloud|saas|ipaas|mulesoft|boomi|middleware|etl|sql|python|java|azure|aws|"
+            r"sistemas de informacion|consultor|consultant)\b"
+        ),
+    },
+    "data-engineer": {
+        "label": "Data Engineer",
+        "description": "Data engineer, ingeniero/a de datos, analytics engineer",
+        "indeed_keyword": (
+            'title:("data engineer" or "ingeniero de datos" or "ingeniera de datos" or '
+            '"ingeniero/a de datos" or "analytics engineer" or "big data engineer")'
+        ),
+        "infojobs_queries": ["data engineer"],
+        "tecnoempleo_queries": ["data engineer", "ingeniero de datos"],
+        "title_regex": (
+            r"data engineer|ingenier[oa]s? de datos|analytics engineer|"
+            r"big data (engineer|developer|architect)|ingenier[oa]s? big data|"
+            r"desarrollador[a]? big data|databricks|data platform|data architect|arquitect[oa] de datos|"
+            r"desarrollador[a]? de datos|data developer"
+        ),
+    },
+    "hcm": {
+        "label": "Implantación HCM / HRIS",
+        "description": "Implantación HCM/HRIS, HR Tech (Bizneo, Endalia, Sage, Zoho, Lucca, Factorial)",
+        "indeed_keyword": (
+            'title:(HCM or HRIS or HRMS or "HR Tech" or "implementation consultant" or '
+            '"consultor de implantacion" or "consultor de implantación" or '
+            '"consultor/a de implantación" or "consultor implantación" or '
+            '"consultor funcional RRHH" or "HR systems" or "nóminas" or payroll)'
+        ),
+        "infojobs_queries": ["implantación nóminas", "HCM"],
+        "tecnoempleo_queries": ["HCM", "HRIS", "Bizneo", "Endalia", "Factorial", "Lucca", "Zoho People", "Sage nóminas"],
+        # Para HCM no basta con el título: ver HCM_RULES más abajo.
+        "title_regex": None,
+    },
+    "ia-aplicada": {
+        "label": "IA aplicada",
+        "description": "AI Engineer, GenAI / LLM engineer, ingeniero/a de datos GenAI",
+        "indeed_keyword": (
+            'title:("AI engineer" or "ingeniero de IA" or "ingeniera de IA" or "ingeniero/a de IA" or '
+            '"GenAI" or "generative AI" or "IA generativa" or "LLM" or "applied AI" or '
+            '"IA aplicada" or "AI developer" or "machine learning engineer" or "ML engineer")'
+        ),
+        "infojobs_queries": ["AI engineer"],
+        "tecnoempleo_queries": ["AI engineer", "GenAI", "LLM", "IA generativa"],
+        "title_regex": (
+            r"\b(ai|ia|genai|gen ai|llms?|nlp|rag|agentic|mlops)\b|"
+            r"inteligencia artificial|artificial intelligence|"
+            r"generative|generativa|machine learning|\bml engineer"
+        ),
+    },
+    "behavioral": {
+        "label": "Behavioral",
+        "description": "Behavioral economics / science / design, economía del comportamiento",
+        "indeed_keyword": (
+            'title:(behavioral or behavioural or "economía del comportamiento" or '
+            '"economia del comportamiento" or "ciencias del comportamiento" or '
+            '"behavioral economics" or "behavioral science" or "behavioral design" or '
+            '"behavioural insights" or "nudge")'
+        ),
+        "infojobs_queries": ["behavioral"],
+        "tecnoempleo_queries": ["behavioral"],
+        "title_regex": (
+            r"behaviou?r(al)?|economia (del )?comportamiento|ciencias? (del )?comportamiento|"
+            r"comportamental|nudge"
+        ),
+        # Evita terapia conductual (ABA), salud mental y seguridad informática.
+        "exclude_title_regex": (
+            r"\baba\b|therap|terapeut|health|salud|clinic|autis|bcba|rbt|tecnic[oa] de conducta|"
+            r"psicolog[oa] clinic|threat|malware|fraud|antifraude"
+        ),
+    },
+    "ux-research": {
+        "label": "UX Research",
+        "description": "UX researcher, user research, investigación de usuarios",
+        "indeed_keyword": (
+            'title:("UX research" or "UX researcher" or "user research" or "user researcher" or '
+            '"investigador UX" or "investigadora UX" or "investigación de usuarios" or '
+            '"design researcher" or "research ops" or "usabilidad" or "usability")'
+        ),
+        "infojobs_queries": ["UX research"],
+        "tecnoempleo_queries": ["UX researcher", "user research"],
+        "title_regex": (
+            r"ux research|ux researcher|user research|investigador[a]? (de )?(ux|usuarios?)|"
+            r"investigacion (de )?usuarios?|design research|research ops|researchops|"
+            r"usabilidad|usability|\bux\b.*\bresearch|research.*\bux\b"
+        ),
+    },
+    "responsible-ai": {
+        "label": "Responsible / Human-Centered AI",
+        "description": "Human-centered AI, responsible AI, AI ethics, gobernanza de la IA",
+        "indeed_keyword": (
+            'title:("responsible AI" or "IA responsable" or "AI ethics" or "ética de la IA" or '
+            '"ética IA" or "ethical AI" or "human-centered AI" or "human centered AI" or '
+            '"human-centred AI" or "AI governance" or "gobernanza IA" or "gobernanza de la IA" or '
+            '"trustworthy AI" or "AI safety" or "AI policy" or "AI Act" or "AI risk")'
+        ),
+        "infojobs_queries": ["AI governance"],
+        "tecnoempleo_queries": ["AI governance", "IA responsable", "AI ethics"],
+        "title_regex": (
+            r"responsible (ai|ia)|(ia|ai) responsable|(ai|ia) ethic|ethic(s|al)? (ai|ia)|"
+            r"etica (de la |en )?(ia|ai|inteligencia artificial)|"
+            r"human[- ]?cent(er|r)ed (ai|ia)|"
+            r"(ai|ia) (governance|gobernanza)|gobernanza (de la |de )?(ia|ai|inteligencia artificial)|"
+            r"trustworthy (ai|ia)|ia (confiable|fiable)|(ai|ia) (safety|policy|risk|act|compliance|assurance|audit)|"
+            r"algorithmic (fairness|audit|accountability)|auditoria algoritmica|fairness"
+        ),
+    },
+}
+
+# Primero los perfiles más específicos: "AI Ethics" debe caer en
+# Responsible AI y no en IA aplicada; "UX Research for AI" en UX Research.
+CLASSIFY_ORDER = ["hcm", "responsible-ai", "ux-research", "behavioral",
+                  "ia-aplicada", "integracion", "data-engineer"]
+
+# Reglas del perfil HCM. Una oferta es HCM si:
+#   1. el título describe un rol de implantación/consultoría, y
+#   2. hay contexto de RRHH: en el título (HCM, nóminas, un software de RRHH...)
+#      o, si solo se menciona un proveedor, en la descripción; y
+#   3. hay contexto de SOFTWARE (implantación, ERP, plataforma, un proveedor...).
+#      Así se descartan asesorías laborales o de nómina sin componente de
+#      software, y "Consultor Sage 200" de contabilidad sin RRHH.
+HCM_RULES = {
+    "role_regex": (
+        r"implant|implement|consultor|consultant|onboarding|customer success|"
+        r"funcional|functional|solution|deployment|despliegue|"
+        r"project manager|jefe de proyecto|product specialist"
+    ),
+    "hr_regex": (
+        r"\b(hcm|hris|hrms|hr tech|hrtech|hr systems?|rrhh|recursos humanos|"
+        r"human resources|nominas?|payroll|people (tech|systems|analytics)|hr)\b"
+    ),
+    # Los proveedores que te interesan.
+    "vendor_regex": r"\b(bizneo|endalia|sage|zoho|lucca|factorial)\b",
+    # Otros software de RRHH habituales: cuentan como contexto de RRHH y de software.
+    "hr_software_regex": (
+        r"successfactors|workday|peoplenet|meta4|a3nom|a3innuva|a3equipo|\bekon\b|personio|"
+        r"kenjo|sesame hr|cezanne|talentia|oracle hcm|sap hcm|employee central|\bukg\b|\badp\b|cegid"
+    ),
+    "software_regex": (
+        r"implant|implement|software|saas|\berp\b|hcm|hris|hrms|plataforma|platform|"
+        r"herramienta|aplicacion|cloud"
+    ),
+}
+
+# Títulos que nunca nos interesan, aunque encajen con algún perfil.
+EXCLUDE_TITLE_REGEX = (
+    r"\b(dependient[ae]|camarer[oa]|mozo|almacen|reponedor[a]?|cajer[oa]|"
+    r"limpieza|repartidor[a]?|conductor[a]?|teleoperador[a]?|vendedor[a]?|"
+    r"comercial de calle|electricista|fontaner[oa]|mecanic[oa]|soldador[a]?|"
+    r"enfermer[oa]|auxiliar administrativ[oa]|"
+    r"recruiter|reclutador[a]?|tecnic[oa] de seleccion|talent acquisition|headhunter|"
+    r"docente|profesor[a]?|formador[a]?|teacher|trainer|instructor[a]?|tutor[a]?)\b"
+)
+
+# ---------------------------------------------------------------------------
+# Ubicaciones (en orden de preferencia)
+# ---------------------------------------------------------------------------
+# Solo se conservan ofertas en estas zonas o en remoto desde España. El orden
+# de la lista es el orden en que aparecen en la web.
+
+LOCATIONS = [
+    {
+        "key": "madrid",
+        "label": "Madrid",
+        "indeed_location": "Madrid",
+        "infojobs_provinces": ["madrid"],
+        "tecnoempleo_location": "Madrid",
+        "regex": (
+            r"madrid|alcobendas|las rozas|pozuelo|tres cantos|getafe|leganes|"
+            r"alcala de henares|boadilla|majadahonda|san sebastian de los reyes|"
+            r"mostoles|fuenlabrada|torrejon|rivas|alcorcon|coslada|san fernando de henares"
+        ),
+    },
+    {
+        "key": "barcelona",
+        "label": "Barcelona",
+        "indeed_location": "Barcelona",
+        "infojobs_provinces": ["barcelona"],
+        "tecnoempleo_location": "Barcelona",
+        "regex": (
+            r"barcelona|hospitalet|sant cugat|badalona|terrassa|sabadell|cornella|"
+            r"el prat|castelldefels|mataro|granollers|esplugues|sant joan despi|viladecans"
+        ),
+    },
+    {
+        "key": "andalucia",
+        "label": "Andalucía",
+        "indeed_location": "Andalucía",
+        # InfoJobs filtra por provincia: una ejecución por provincia. Añade
+        # "granada", "cordoba", "cadiz", "almeria", "huelva" o "jaen" si quieres
+        # cubrir toda Andalucía (cada una es una ejecución más por perfil).
+        "infojobs_provinces": ["sevilla", "malaga"],
+        "tecnoempleo_location": "Andalucía",
+        "regex": (
+            r"andalucia|sevilla|malaga|granada|cordoba|cadiz|almeria|huelva|jaen|"
+            r"jerez|marbella|algeciras|dos hermanas|estepona|benalmadena|fuengirola|"
+            r"torremolinos|motril|linares|puerto de santa maria|campanillas|mairena"
+        ),
+    },
+]
+
+# Búsqueda adicional de ofertas en remoto (cualquier punto de España).
+REMOTE = {
+    "key": "remoto",
+    "label": "Remoto",
+    # Se busca en la ubicación y el título de la oferta.
+    "regex": r"remot[oa]|remote|teletrabajo|desde casa|work from home|wfh",
+    # En la descripción solo cuenta si es claramente 100 % remoto
+    # (evita que "2 días de teletrabajo" marque la oferta como remota).
+    "description_regex": (
+        r"100\s?% (en )?remot|full[ -]?remote|fully remote|totalmente remot|"
+        r"teletrabajo (al )?100|trabajo en remoto|puesto en remoto|remote first|remote-first"
+    ),
+    # Si el título o la ubicación indican teletrabajo parcial, NO es remoto
+    # (salvo que también digan 100 % remoto).
+    "hybrid_regex": (
+        r"hibrid|hybrid|teletrabajo (parcial|\d{1,2}\s?%)|\d{1,2}\s?% (de )?teletrabajo|"
+        r"\d dias? (de )?(teletrabajo|remoto)"
+    ),
+}
+
+# ---------------------------------------------------------------------------
+# Apify
+# ---------------------------------------------------------------------------
+# Por cada pasada:
+#   - Indeed: 7 perfiles × 4 zonas (Madrid, Barcelona, Andalucía, remoto) = 28
+#   - InfoJobs: una por búsqueda × (Madrid, Barcelona, 2 provincias andaluzas, remoto)
+#   - Tecnoempleo: zonas preferidas + remoto, en bloques de 20 búsquedas
+#     (límite del actor)
+# Los actores cobran por oferta devuelta (≈0,00005–0,001 $), así que el coste
+# depende sobre todo de los *_MAX_ITEMS. Usa --plan para ver el detalle.
+
+APIFY_ACTORS = {
+    "indeed": "kaix~indeed-scraper",
+    "infojobs": "igolaizola~infojobs-scraper",
+    "tecnoempleo": "nomad-agent~tecnoempleo-scraper",
+}
+
+SOURCES_ENABLED = {"indeed": True, "infojobs": True, "tecnoempleo": True}
+
+INDEED_MAX_ITEMS = 15        # por perfil y zona
+INFOJOBS_MAX_ITEMS = 10      # por perfil y provincia
+TECNOEMPLEO_MAX_ITEMS = 50   # por ejecución (todas las búsquedas juntas)
+
+# Antigüedad máxima de las ofertas al buscarlas. Indeed solo admite 1, 3, 7 o
+# 14 días; InfoJobs 1, 7 o 15. Las ofertas con fecha más antigua se descartan.
+POSTED_WITHIN_DAYS = 14
+
+MAX_PARALLEL_RUNS = 4        # ejecuciones de Apify simultáneas
+RUN_TIMEOUT_SECONDS = 600    # tiempo máximo de espera por ejecución
+
+# ---------------------------------------------------------------------------
+# Datos guardados
+# ---------------------------------------------------------------------------
+# Las ofertas se acumulan entre ejecuciones en scraper/data/jobs.json.
+# Una oferta que no vuelve a aparecer en MAX_AGE_DAYS días se descarta.
+MAX_AGE_DAYS = 21
+
+# Registro de seguimiento (scraper/data/seguimiento.json): guarda cada oferta
+# que ha pasado por el listado y su estado. Una oferta caducada o retirada no
+# vuelve a entrar aunque un portal la siga devolviendo.
+TRACKING_FILE_NAME = "seguimiento.json"

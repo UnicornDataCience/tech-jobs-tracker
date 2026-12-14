@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Jobs Tracker</title>
+  <!-- Google Fonts: Geist, Geist Mono, Noto Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600&family=Geist:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --card-bg: #09090b;
+      --card-hover: #121214;
+      --border: #222226;
+      --border-hover: #333338;
+      --text: #ededed;
+      --text-muted: #888891;
+      --accent: #ffffff;
+      --accent-muted: #a1a1aa;
+      --tag-bg: #18181b;
+      --tag-border: #27272a;
+      --salary-color: #38bdf8;
+      --font-sans: 'Geist', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 3px 9px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #38bdf8;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+      max-width: 780px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 500;
+    }
+
+    .counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Job Card Grid */
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .job-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .job-card:hover {
+      background: var(--card-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .job-main {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--accent-muted);
+    }
+
+    .tag.ai {
+      border-color: #8b5cf640;
+      background: #4c1d9520;
+      color: #c4b5fd;
+    }
+
+    .tag.data {
+      border-color: #06b6d440;
+      background: #08334430;
+      color: #67e8f9;
+    }
+
+    .tag.portal-indeed {
+      border-color: #3b82f633;
+      color: #60a5fa;
+    }
+
+    .tag.portal-infojobs {
+      border-color: #f9731633;
+      color: #fb923c;
+    }
+
+    .tag.portal-tecno {
+      border-color: #10b98133;
+      color: #34d399;
+    }
+
+    .job-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .job-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .salary-badge {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--salary-color);
+      background: #0284c715;
+      border: 1px solid #0284c730;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .salary-badge.target {
+      color: #10b981;
+      background: #10b98115;
+      border-color: #10b98130;
+    }
+
+    .salary-badge.muted {
+      color: #71717a;
+      background: #18181b;
+      border-color: #27272a;
+    }
+
+    .apply-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      transition: all 0.15s ease;
+    }
+
+    .job-card:hover .apply-link {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    .apply-link svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    @media (max-width: 640px) {
+      .job-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .job-right {
+        align-items: flex-start;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+      }
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      min-width: 76px;
+    }
+    .filters {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tag.p-integracion { border-color: #f59e0b40; color: #fbbf24; }
+    .tag.p-data-engineer { border-color: #06b6d440; color: #67e8f9; }
+    .tag.p-hcm { border-color: #ec489940; color: #f9a8d4; }
+    .tag.p-ia-aplicada { border-color: #8b5cf640; color: #c4b5fd; }
+    .tag.p-behavioral { border-color: #22c55e40; color: #86efac; }
+    .tag.p-ux-research { border-color: #3b82f640; color: #93c5fd; }
+    .tag.p-responsible-ai { border-color: #f9731640; color: #fdba74; }
+    .tag.area { color: var(--text); }
+    .tag.remote { border-color: #38bdf840; color: #38bdf8; }
+    .empty {
+      border: 1px dashed var(--border-hover);
+      border-radius: 12px;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .empty code { font-family: var(--font-mono); color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="status-badge">
+        <span class="status-dot"></span> Tech Jobs Tracker · España
+      </div>
+      <h1>Ofertas seleccionadas · España</h1>
+      <p class="subtitle">
+        Integración de datos, data engineering, implantación HCM/HRIS, IA aplicada, behavioral, UX research y responsible / human-centered AI.
+        Ordenadas por preferencia de zona: Madrid, Barcelona, Andalucía y remoto.
+      </p>
+    </header>
+
+    <div class="controls">
+      <div class="filters">
+        <div class="filter-group" data-filter="profile">
+          <span class="filter-label">Perfil</span>
+          <!--PROFILE_BUTTONS-->
+        </div>
+        <div class="filter-group" data-filter="area">
+          <span class="filter-label">Zona</span>
+          <!--AREA_BUTTONS-->
+        </div>
+      </div>
+      <div class="counter" id="jobCounter"><!--COUNT--></div>
+    </div>
+
+    <div class="job-list" id="jobContainer">
+<!--JOBS-->
+    </div>
+
+    <footer>
+      <span>Actualizado: <!--UPDATED--></span>
+      <span>Indeed · InfoJobs · Tecnoempleo vía Apify</span>
+    </footer>
+  </div>
+
+  <script>
+    const state = { profile: 'all', area: 'all' };
+
+    function applyFilters() {
+      let visible = 0;
+      document.querySelectorAll('.job-card').forEach(card => {
+        const okProfile = state.profile === 'all' || card.dataset.profile === state.profile;
+        const okArea = state.area === 'all'
+          || card.dataset.area === state.area
+          || (state.area === 'remoto' && card.dataset.remote === '1');
+        const show = okProfile && okArea;
+        card.style.display = show ? 'grid' : 'none';
+        if (show) visible++;
+      });
+      document.getElementById('jobCounter').textContent =
+        `${visible} oferta${visible === 1 ? '' : 's'}`;
+    }
+
+    document.querySelectorAll('.filter-group').forEach(group => {
+      group.addEventListener('click', event => {
+        const btn = event.target.closest('.filter-btn');
+        if (!btn) return;
+        group.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state[group.dataset.filter] = btn.dataset.value;
+        applyFilters();
+      });
+    });
+  </script>
+</body>
+</html>

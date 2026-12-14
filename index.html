@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ofertas Junior · AI, Datos & Software (España)</title>
+  <title>Tech Jobs Tracker</title>
   <!-- Google Fonts: Geist, Geist Mono, Noto Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,36 +46,6 @@
       margin: 0 auto;
     }
 
-    .top-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-link {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: 6px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      transition: all 0.15s ease;
-    }
-    .nav-link:hover {
-      color: var(--text);
-      border-color: var(--border-hover);
-    }
-    .nav-link.active {
-      color: #ffffff;
-      background: #18181b;
-      border-color: #3f3f46;
-      font-weight: 500;
-    }
-
     /* Header */
     header {
       margin-bottom: 36px;
@@ -91,9 +61,9 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #a855f7;
-      background: rgba(168, 85, 247, 0.08);
-      border: 1px solid rgba(168, 85, 247, 0.25);
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       padding: 3px 9px;
       border-radius: 9999px;
       margin-bottom: 16px;
@@ -102,9 +72,9 @@
     .status-dot {
       width: 6px;
       height: 6px;
-      background: #a855f7;
+      background: #38bdf8;
       border-radius: 50%;
-      box-shadow: 0 0 8px #a855f7;
+      box-shadow: 0 0 8px #38bdf8;
     }
 
     h1 {
@@ -218,13 +188,13 @@
       color: var(--accent-muted);
     }
 
-    .tag.level {
-      border-color: #a855f740;
-      background: #581c8720;
-      color: #d8b4fe;
+    .tag.ai {
+      border-color: #8b5cf640;
+      background: #4c1d9520;
+      color: #c4b5fd;
     }
 
-    .tag.category {
+    .tag.data {
       border-color: #06b6d440;
       background: #08334430;
       color: #67e8f9;
@@ -238,6 +208,11 @@
     .tag.portal-infojobs {
       border-color: #f9731633;
       color: #fb923c;
+    }
+
+    .tag.portal-tecno {
+      border-color: #10b98133;
+      color: #34d399;
     }
 
     .job-title {
@@ -343,348 +318,2095 @@
         width: 100%;
       }
     }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      min-width: 76px;
+    }
+    .filters {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tag.p-integracion { border-color: #f59e0b40; color: #fbbf24; }
+    .tag.p-data-engineer { border-color: #06b6d440; color: #67e8f9; }
+    .tag.p-hcm { border-color: #ec489940; color: #f9a8d4; }
+    .tag.p-ia-aplicada { border-color: #8b5cf640; color: #c4b5fd; }
+    .tag.p-behavioral { border-color: #22c55e40; color: #86efac; }
+    .tag.p-ux-research { border-color: #3b82f640; color: #93c5fd; }
+    .tag.p-responsible-ai { border-color: #f9731640; color: #fdba74; }
+    .tag.area { color: var(--text); }
+    .tag.remote { border-color: #38bdf840; color: #38bdf8; }
+    .empty {
+      border: 1px dashed var(--border-hover);
+      border-radius: 12px;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .empty code { font-family: var(--font-mono); color: var(--text); }
   </style>
 </head>
 <body>
   <div class="container">
-    <nav class="top-nav">
-      <a href="index.html" class="nav-link active">Tech & IA (Junior)</a>
-      <a href="ofertas-tech-ia.html" class="nav-link">Tech & IA (Mid / Senior)</a>
-      <a href="ofertas-vendedor.html" class="nav-link">Campañas Vendedor</a>
-    </nav>
-
     <header>
       <div class="status-badge">
-        <span class="status-dot"></span> Actualizado · Diciembre 2026
+        <span class="status-dot"></span> Tech Jobs Tracker · España
       </div>
-      <h1>Puestos Junior · IA, Datos & Software</h1>
+      <h1>Ofertas seleccionadas · España</h1>
       <p class="subtitle">
-        Selección actualizada de oportunidades de nivel Junior (0 a 3 años de experiencia) en Inteligencia Artificial, Ciencia de Datos, Automatización y Desarrollo en España.
+        Integración de datos, data engineering, implantación HCM/HRIS, IA aplicada, behavioral, UX research y responsible / human-centered AI.
+        Ordenadas por preferencia de zona: Madrid, Barcelona, Andalucía y remoto.
       </p>
     </header>
 
     <div class="controls">
-      <div class="filter-tabs">
-        <button class="filter-btn active" onclick="filterJobs('all', this)">Todas</button>
-        <button class="filter-btn" onclick="filterJobs('ai-ml', this)">IA & Inferencia</button>
-        <button class="filter-btn" onclick="filterJobs('integracion-datos', this)">Integración de datos</button>
-        <button class="filter-btn" onclick="filterJobs('data-analytics', this)">Data & Analytics</button>
-        <button class="filter-btn" onclick="filterJobs('software-auto', this)">Software & Automatización</button>
+      <div class="filters">
+        <div class="filter-group" data-filter="profile">
+          <span class="filter-label">Perfil</span>
+          <button class="filter-btn active" data-value="all">Todos</button>
+          <button class="filter-btn" data-value="integracion">Integración de datos</button>
+          <button class="filter-btn" data-value="data-engineer">Data Engineer</button>
+          <button class="filter-btn" data-value="hcm">Implantación HCM / HRIS</button>
+          <button class="filter-btn" data-value="ia-aplicada">IA aplicada</button>
+          <button class="filter-btn" data-value="behavioral">Behavioral</button>
+          <button class="filter-btn" data-value="ux-research">UX Research</button>
+          <button class="filter-btn" data-value="responsible-ai">Responsible / Human-Centered AI</button>
+        </div>
+        <div class="filter-group" data-filter="area">
+          <span class="filter-label">Zona</span>
+          <button class="filter-btn active" data-value="all">Todas</button>
+          <button class="filter-btn" data-value="madrid">Madrid</button>
+          <button class="filter-btn" data-value="barcelona">Barcelona</button>
+          <button class="filter-btn" data-value="andalucia">Andalucía</button>
+          <button class="filter-btn" data-value="remoto">Remoto</button>
+        </div>
       </div>
-      <div class="counter" id="jobCounter">12 ofertas activas (Junior / Mid)</div>
+      <div class="counter" id="jobCounter">152 ofertas</div>
     </div>
 
     <div class="job-list" id="jobContainer">
-      <a href="https://www.infojobs.net/sevilla/beca-remunerada-data-scientist/of-i6ccd7c49cf44e99a9132ca450e862f" target="_blank" class="job-card" data-category="data-science">
+      <a href="https://www.infojobs.net/madrid/data-engineer-senior-cloud/of-i3c7bd6206b4db8a15f8ffb65f7933b" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
         <div class="job-main">
-          <div class="job-tags">
-            <span class="tag level">Junior Avanzado (1–3a)</span>
-            <span class="tag category">Data & ML</span>
-            
-            <span class="tag portal-infojobs">InfoJobs</span>
-          </div>
-          <div class="job-title">BECA REMUNERADA DATA SCIENTIST</div>
-          <div class="job-meta">
-            <span class="meta-item">📍 Sevilla</span>
-            <span class="meta-item">🏢 Empresa confidencial</span>
-            
-          </div>
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data engineer Senior - Cloud</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Consultori Talent</span><span class="meta-item">🗓️ 2026-12-13</span></div>
         </div>
         <div class="job-right">
-          <span class="salary-badge target">600€ - 600€ Bruto/mes</span>
-          <span class="apply-link">
-            Ver oferta
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </span>
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
         </div>
       </a>
 
-      <a href="https://www.tecnoempleo.com/project-manager-junior-data-michael-page/excel-sql/rf-add5192ba2e9436fea44" target="_blank" class="job-card" data-category="ai-engineer">
+      <a href="https://es.indeed.com/viewjob?jk=099a6084c6f58b25" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="integracion" data-area="madrid" data-remote="0">
         <div class="job-main">
-          <div class="job-tags">
-            <span class="tag level">Junior Avanzado (1–3a)</span>
-            <span class="tag category">AI & Datos</span>
-            
-            <span class="tag category">TecnoEmpleo</span>
-          </div>
-          <div class="job-title">Project Manager Junior Data</div>
-          <div class="job-meta">
-            <span class="meta-item">📍 España</span>
-            <span class="meta-item">🏢 Michael Page</span>
-            
-          </div>
+          <div class="job-tags"><span class="tag p-integracion">Integración de datos</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Administrador de Plataforma Integración Distribuida</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Inetum Spain</span><span class="meta-item">🗓️ 2026-12-11</span></div>
         </div>
         <div class="job-right">
-          <span class="salary-badge target">40.000 € – 45.000 € (Banda objetivo)</span>
-          <span class="apply-link">
-            Ver oferta
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </span>
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
         </div>
       </a>
 
-      <a href="https://www.tecnoempleo.com/forward-deployed-engineer-hays/ia-generativa-claude-max/rf-568d10b3b26ea3c2344a" target="_blank" class="job-card" data-category="python-auto">
+      <a href="https://www.infojobs.net/madrid/administrador-middleware-senior-servidores-aplicaciones/of-i832730f4fd49049c66bf4273d5fd6a" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="integracion" data-area="madrid" data-remote="1">
         <div class="job-main">
-          <div class="job-tags">
-            <span class="tag level">Junior Avanzado (1–3a)</span>
-            <span class="tag category">Python & Automatización</span>
-            
-            <span class="tag category">TecnoEmpleo</span>
-          </div>
-          <div class="job-title">Forward Deployed Engineer</div>
-          <div class="job-meta">
-            <span class="meta-item">📍 España</span>
-            <span class="meta-item">🏢 HAYS</span>
-            
-          </div>
+          <div class="job-tags"><span class="tag p-integracion">Integración de datos</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Administrador/a Middleware Senior – Servidores de Aplicaciones</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 TENEA Tecnologías</span><span class="meta-item">🗓️ 2026-12-11</span></div>
         </div>
         <div class="job-right">
-          <span class="salary-badge target">40.000 € – 45.000 € (Banda objetivo)</span>
-          <span class="apply-link">
-            Ver oferta
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </span>
+          <span class="salary-badge">28.000€ - 42.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
         </div>
       </a>
 
-      <a href="https://www.infojobs.net/a-coruna/ai-engineer-python-generative-ai/of-idedf2c100f4f0fb54a49fa3c739018" target="_blank" class="job-card" data-category="ai-engineer">
+      <a href="https://www.infojobs.net/madrid/ai-engineer-python-ai-agents/of-ia1d872bd0748f79f87ee4f7587ba91" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
         <div class="job-main">
-          <div class="job-tags">
-            <span class="tag level">2–5 años · Mid/Senior</span>
-            <span class="tag category">AI Engineer & LLMs</span>
-            
-            <span class="tag portal-infojobs">InfoJobs</span>
-          </div>
-          <div class="job-title">AI Engineer (Python & Generative AI)</div>
-          <div class="job-meta">
-            <span class="meta-item">📍 A Coruña</span>
-            <span class="meta-item">🏢 Empresa confidencial</span>
-            
-          </div>
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">AI Engineer – Python &amp; AI Agents</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Sopra Steria</span><span class="meta-item">🗓️ 2026-12-11</span></div>
         </div>
         <div class="job-right">
-          <span class="salary-badge target">40.000 € – 45.000 € (Banda objetivo)</span>
-          <span class="apply-link">
-            Ver oferta
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </span>
+          <span class="salary-badge">Más de 40.000€</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
         </div>
       </a>
 
-      <a href="https://www.infojobs.net/madrid/ai-engineer-microsoft-foundry-agentic-ai/of-ib19e2c3ed94148a76ce3524d352de6" target="_blank" class="job-card" data-category="ai-engineer">
+      <a href="https://www.infojobs.net/madrid/big-data-developer-spark-scala-aws-v12/of-ic3bf9a3fe6493b99ee382fef7640e8" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="1">
         <div class="job-main">
-          <div class="job-tags">
-            <span class="tag level">2–5 años · Mid/Senior</span>
-            <span class="tag category">AI Engineer & LLMs</span>
-            
-            <span class="tag portal-infojobs">InfoJobs</span>
-          </div>
-          <div class="job-title">AI Engineer - Microsoft Foundry / Agentic AI</div>
-          <div class="job-meta">
-            <span class="meta-item">📍 Madrid</span>
-            <span class="meta-item">🏢 Empresa confidencial</span>
-            
-          </div>
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Big Data Developer - Spark, Scala - AWS (V12)</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Mensoft Consultores, S.L</span><span class="meta-item">🗓️ 2026-12-11</span></div>
         </div>
         <div class="job-right">
-          <span class="salary-badge target">45.000€ - 54.000€ Bruto/año</span>
-          <span class="apply-link">
-            Ver oferta
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </span>
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
         </div>
       </a>
 
-      <a href="https://www.infojobs.net/llanera/ai-claude-suite-engineer-intermediate/of-ibb1e5792e645589e36f020e8ab828e" target="_blank" class="job-card" data-category="ai-engineer">
+      <a href="https://www.infojobs.net/madrid/data-developer-big-data-developer/of-i090ef46f214eaf81deb678f2e32736" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="1">
         <div class="job-main">
-          <div class="job-tags">
-            <span class="tag level">2–5 años · Mid/Senior</span>
-            <span class="tag category">AI & Datos</span>
-            
-            <span class="tag portal-infojobs">InfoJobs</span>
-          </div>
-          <div class="job-title">AI Claude Suite Engineer (Intermediate)</div>
-          <div class="job-meta">
-            <span class="meta-item">📍 Llanera</span>
-            <span class="meta-item">🏢 Empresa confidencial</span>
-            
-          </div>
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data Developer / Big Data Developer</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 CAS Training</span><span class="meta-item">🗓️ 2026-12-11</span></div>
         </div>
         <div class="job-right">
-          <span class="salary-badge target">Más de 40.000€</span>
-          <span class="apply-link">
-            Ver oferta
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </span>
+          <span class="salary-badge">27.000€ - 39.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
         </div>
       </a>
 
-      <a href="https://www.infojobs.net/llanera/ai-platform-engineer-senior/of-i5395e37a3c4ac7b24228549c85cf8a" target="_blank" class="job-card" data-category="ai-engineer">
+      <a href="https://es.indeed.com/viewjob?jk=f486219c45c7f6df" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
         <div class="job-main">
-          <div class="job-tags">
-            <span class="tag level">2–5 años · Mid/Senior</span>
-            <span class="tag category">AI & Datos</span>
-            
-            <span class="tag portal-infojobs">InfoJobs</span>
-          </div>
-          <div class="job-title">AI Platform Engineer (Senior)</div>
-          <div class="job-meta">
-            <span class="meta-item">📍 Llanera</span>
-            <span class="meta-item">🏢 Empresa confidencial</span>
-            
-          </div>
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Kairos Digital Solutions</span><span class="meta-item">🗓️ 2026-12-11</span></div>
         </div>
         <div class="job-right">
-          <span class="salary-badge target">Más de 50.000€</span>
-          <span class="apply-link">
-            Ver oferta
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </span>
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
         </div>
       </a>
 
-      <a href="https://www.infojobs.net/vila-seca/ai-automation-engineer/of-i561b7d9cb44964b629987a436df65e" target="_blank" class="job-card" data-category="ai-engineer">
+      <a href="https://www.infojobs.net/madrid/data-engineer-cloud-developer-teletrabajo/of-ibcc87fefdf4050881bc3e84911f576" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="1">
         <div class="job-main">
-          <div class="job-tags">
-            <span class="tag level">2–5 años · Mid/Senior</span>
-            <span class="tag category">AI & Datos</span>
-            
-            <span class="tag portal-infojobs">InfoJobs</span>
-          </div>
-          <div class="job-title">AI & Automation Engineer</div>
-          <div class="job-meta">
-            <span class="meta-item">📍 Vila-Seca</span>
-            <span class="meta-item">🏢 Empresa confidencial</span>
-            
-          </div>
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data Engineer / Cloud Developer | Teletrabajo</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 ALTEN IT</span><span class="meta-item">🗓️ 2026-12-11</span></div>
         </div>
         <div class="job-right">
-          <span class="salary-badge target">40.000 € – 45.000 € (Banda objetivo)</span>
-          <span class="apply-link">
-            Ver oferta
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </span>
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
         </div>
       </a>
 
-      <a href="https://www.infojobs.net/madrid/ai-native-operating-model-and-agent-engineer-h-x-m/of-ibd1c22a82b4dabbdf23da917bd6f9a" target="_blank" class="job-card" data-category="ai-engineer">
+      <a href="https://www.infojobs.net/madrid/data-engineer-bigquery-airflow/of-idbb4e2e614483781ce2ea0d5fd2339" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="1">
         <div class="job-main">
-          <div class="job-tags">
-            <span class="tag level">2–5 años · Mid/Senior</span>
-            <span class="tag category">AI & Datos</span>
-            
-            <span class="tag portal-infojobs">InfoJobs</span>
-          </div>
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">DATA ENGINEER BIGQUERY &amp; AIRFLOW</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 KLB</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">Más de 40.000€</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/data-engineer-bigquery-airflow.-remoto/of-i9fd2e1b8d24b4891ea3b72e2998c16" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">DATA ENGINEER BIGQUERY &amp; AIRFLOW. Remoto</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 eXperience Ingeniería y Servicios</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">40.000€ - 45.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=683c7adcc1524f15" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Engineer/Data Scientist Híbrido Madrid</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 UST</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=341344fff911cef9" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Visualization &amp; Analytics Engineer - 100% (f/m/d)</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Julius Baer</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/desarrollador-full-stack-ia-generativa-kubernetes-nestjs-100-teletrabajo/of-i01e458241f4074974256fa1354c26a" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Desarrollador/a Full-Stack · IA generativa, Kubernetes, NestJS / 100% Teletrabajo</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 METRICA CONSULTING</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">28.000€ - 36.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=72850b580ddf1748" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Generative AI Developer | Next.js, Python &amp; GCP</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 knowmad mood</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 37.000 € a 40.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=bd6ca678506e9cc6" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">PRÁCTICAS: INGENIERÍA DE DATOS, POWER BI E INTELIGENCIA ARTIFICIAL EN MADRID</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 ACERINOX S.A.</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">950 € al mes</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/python-engineer-con-ia-100-teletrabajo/of-icbd2917bf14f739c1439de809eeaa7" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">PYTHON ENGINEER (con IA) (100% TELETRABAJO)</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 IRIUM SOLUCIONES Y SISTEMAS</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">30.000€ - 33.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/responsable-inteligencia-artificial-transformacion-tecnologica/of-i5cede13bac4eb3810b1bbb91a3b573" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Responsable de Inteligencia Artificial y Transformación Tecnológica</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Infortec Consultores, S.A.U</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">40.000€ - 48.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid-comunidad-de-madrid-espana/ai-engineer-remoto/of-ibb84379621411298d481dd7f64f3b0" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">AI ENGINEER REMOTO</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Comunidad De Madrid, España, Madrid</span><span class="meta-item">🏢 Aubay</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">30.000€ - 45.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/data-engineer-bigquery-airflow-100-remoto/of-iba00bd61454bc0a464f1d9a36937f7" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data Engineer – BigQuery &amp; Airflow | 100% REMOTO</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Arestes</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">42.000€ - 46.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/digital-data-engineer/of-id45f610ecf4465b69d97bd5a5e4c3d" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Digital &amp; Data Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Euroden</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">50.000€ - 56.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/digital-twin-data-engineer/of-ic7422f2fd1480893ef53d003ef0e8e" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Digital twin Data Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 NEWPOINT CONSULTING</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/especialista-biztalk-integraciones-.net-remoto-100/of-i3a2f6a83eb4313aced298600323e07" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="integracion" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-integracion">Integración de datos</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Especialista en BizTalk e Integraciones .NET | Remoto 100%</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 COBSER CONSULTING</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/ingeniero-ia-generativa-llm-rag-grupo-digital/ia-generativa-langgraph/rf-6cdb11ce32d753525a47" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Ingeniero/a IA Generativa (LLM &amp; RAG)</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid (Híbrido)</span><span class="meta-item">🏢 Grupo Digital</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/llm-engineer-generative-ai-engineer-arelance/generative-ai-rag/rf-17211ca712e36306d24a" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">LLM Engineer / Generative AI Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid (Híbrido)</span><span class="meta-item">🏢 Arelance</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=cad4fe23b50b628d" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">LLM Engineer / Generative AI Engineer, hibrido</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Arelance</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 30.000 € a 36.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=35df47191fabad61" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Power Platform AI Developer</div>
+          <div class="job-meta"><span class="meta-item">📍 28037 Madrid, Madrid provincia</span><span class="meta-item">🏢 TECDATA ENGINEERING</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=b9a4d06795a78b74" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Senior Data Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Talan</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/senior-sales-manager-ust-horizons-ai-ust/ai-governance-account-management/rf-8c0c149b4219e3abbf45" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Senior Sales Manager - UST Horizons - AI</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid - España</span><span class="meta-item">🏢 UST</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=6e284e9548cd6cbf" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Staff Machine Learning Engineer (Credit International ML)</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Affirm</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 103.000 € a 139.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=d2431aaef5fdd03e" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Technical Lead - Generative AI</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Kairos Digital Solutions</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=9ab3202530e27e6c" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Developer – Enterprise AI Applications</div>
+          <div class="job-meta"><span class="meta-item">📍 28823 Coslada, Madrid provincia</span><span class="meta-item">🏢 gategroup</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=5324f395a4f6078b" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI ENGINEER</div>
+          <div class="job-meta"><span class="meta-item">📍 28037 Madrid, Madrid provincia</span><span class="meta-item">🏢 TECDATA ENGINEERING</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/ai-voicebot-prompt-engineering-specialist/of-i1d0e266a7d41fc998722405edad17c" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">AI Voicebot &amp; Prompt Engineering Specialist</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Aubay</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">45.000€ - 46.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/analista-programador-inteligencia-artificial/of-i6c530da0974fc79c1df97127d717ad" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Analista programador de inteligencia artificial</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Centro Español de Derechos Reprográficos (CEDRO)</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">Más de 30.000€</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/data-engineer-baoss/spark-scala/rf-49611472b2e113e9f749" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Data Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid (Híbrido)</span><span class="meta-item">🏢 Baoss</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=74f1913e3f7497d9" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Engineer (m/f/d)</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 BASF</span><span class="meta-item">🗓️ 2026-12-09</span><span class="meta-item">✉️ felipe.bianco@partners.basf.com</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 50.000 € a 55.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/data-engineer-remoto/of-i3eeb40a1494fbca06fc3f65dc64607" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data engineer (Remoto)</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 ALVEA SOLUCIONES TECNOLOGICAS, S.L.</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=bab52e1fd2351198" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Engineer.AI Engineer (Airflow OpenSearch BM25)</div>
+          <div class="job-meta"><span class="meta-item">📍 28070 Madrid, Madrid provincia</span><span class="meta-item">🏢 eXperience IT Solutions</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 40.000 € a 45.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/data-scientist-generative-ai-engineer-100-remoto/of-i7eafbb8c7e4b43a844000b9191e5a1" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data Scientist / Generative AI Engineer – 100 % Remoto</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Grupo Hasten</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">40.000€ - 45.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=1f8685852763719c" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="integracion" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-integracion">Integración de datos</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Desarrollador/a Python – Integraciones de datos y ETL</div>
+          <div class="job-meta"><span class="meta-item">📍 San Sebastián de los Reyes, Madrid provincia</span><span class="meta-item">🏢 Sygris</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=c0bc217b72c23245" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="integracion" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-integracion">Integración de datos</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Soporte, Integración y Despliegue de Aplicaciones</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Inetum Spain</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/project-manager-ia-generativa-exdesis/generative-ai-large-language-models-/rf-1cbd1e617223a3b0e249" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Project Manager – IA Generativa</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid (Híbrido)</span><span class="meta-item">🏢 EXDESIS</span><span class="meta-item">🗓️ 2026-12-08</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=36e913d6578bf3b6" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">TechOps Compliance AI Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Roche</span><span class="meta-item">🗓️ 2026-12-08</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=e843778a659bbf6b" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="responsible-ai" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-responsible-ai">Responsible / Human-Centered AI</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Head of Cloud &amp; AI Risk</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 N26</span><span class="meta-item">🗓️ 2026-12-07</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=f419d5ae80db3f8e" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Engineer / Backend Engineer (Python &amp; Azure)</div>
+          <div class="job-meta"><span class="meta-item">📍 28037 Madrid, Madrid provincia</span><span class="meta-item">🏢 TECDATA ENGINEERING</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/consultor-sap-hcm-senior-remoto/of-i3809fe2c884eb9ab22f5bd9f8d4510" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">CONSULTOR/A SAP HCM SENIOR - REMOTO</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 IRIUM SOLUCIONES Y SISTEMAS</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">Más de 23.000€</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/consultor-tecnico-contact-center-ivr-voicebots-integraciones/of-ic3022f139547bdab07b43a7656e1fb" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="integracion" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-integracion">Integración de datos</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Consultor/a Técnico/a Contact Center | IVR | Voicebots | Integraciones</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 CAS Training</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/las-rozas-de-madrid-comunidad-de-madrid-espana/data-engineer-madrid/of-i4b4fe6720c4e18a9d3f4bdc03689f0" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data Engineer - Madrid</div>
+          <div class="job-meta"><span class="meta-item">📍 Las Rozas De Madrid, Comunidad De Madrid, España, Madrid</span><span class="meta-item">🏢 TECH Universidad</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">25.000€ - 45.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/desarrollador-backend-nodejs-typescript-ia-social-/nodejs-nestjs/rf-8c06172bb2b5f3432d49" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Desarrollador/a Backend (Node.js, TypeScript &amp; IA)</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid (Híbrido)</span><span class="meta-item">🏢 Social You</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/ia-engineer/of-i01f9568d494cb380bd23a474b98ea3" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">IA Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Infortec Consultores, S.A.U</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=0f3dcf82d8ad4261" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Senior Video AI Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 28037 Madrid, Madrid provincia</span><span class="meta-item">🏢 TECDATA ENGINEERING</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=268655b23940e1ef" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Engineer (Copilot Studio / Power Platform)</div>
+          <div class="job-meta"><span class="meta-item">📍 28042 Madrid, Madrid provincia</span><span class="meta-item">🏢 Logicalis Spain</span><span class="meta-item">🗓️ 2026-12-03</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 35.000 € a 40.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=4f47c1177b6bbcd1" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Engineer – Cyber Security</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Capitole</span><span class="meta-item">🗓️ 2026-12-03</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/ai-first-software-engineer-full-stack-agentes-ia-soluciones-digitales-madrid-mallorca/of-ie3c9aaf00641989b5690efdc0bd87a" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">AI-First Software Engineer | Full Stack, Agentes de IA y Soluciones Digitales - Madrid o Mallorca</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Air Europa</span><span class="meta-item">🗓️ 2026-12-03</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=293eec1278d39d65" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 NN Group</span><span class="meta-item">🗓️ 2026-12-03</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 48.000 € a 58.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/data-engineer-databricks-aws-100-remoto-jn/of-i5bb40167984275a3ffc86fc391dea7" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data Engineer – Databricks / AWS (100 % Remoto) - ref jn</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Abalia</span><span class="meta-item">🗓️ 2026-12-03</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">Más de 30.000€</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=93403ef289e2c358" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ux-research" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ux-research">UX Research</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">UX Researcher Intern</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Amazon Spain Services, S.L.U.</span><span class="meta-item">🗓️ 2026-12-03</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/ai-automation-developer-oxon-epidemiology/microsoft-365-copilot-copilot-st/rf-37231a4d720c737f1840" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">AI Automation Developer</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid (Híbrido)</span><span class="meta-item">🏢 Oxon Epidemiology</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/ai-engineer-agentes-ia-computer-use-llm-python-aws-hibrido-madrid/of-i5279dc49934aae921a1a11e5c72616" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">AI ENGINEER - AGENTES IA / COMPUTER USE - LLM, PYTHON, AWS - HÍBRIDO MADRID</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 IRIUM SOLUCIONES Y SISTEMAS</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">36.000€ - 39.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/consultor-senior-sap-successfactors-employee-central/of-idfed167cea4775822e51cf0547a85b" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Consultor/a senior SAP SuccessFactors Employee Central</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 TECNOLOGIAS PLEXUS S.L.</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/data-engineer-construccion-soluciones-databricks-aws-hibrido-madrid/of-i8adbfb448f4f2f9e0d3bef3461eb75" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">DATA ENGINEER CONSTRUCCION SOLUCIONES DATABRICKS EN AWS ( HIBRIDO MADRID)</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 World Software Services</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">33.000€ - 36.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=941e024181080b38" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Engineer | Apache Airflow &amp; dbt</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Babel</span><span class="meta-item">🗓️ 2026-12-02</span><span class="meta-item">✉️ data.protection@babelgroup.com</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=9075c259b010c020" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="integracion" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-integracion">Integración de datos</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Especialista en Integración EDI</div>
+          <div class="job-meta"><span class="meta-item">📍 28037 Madrid, Madrid provincia</span><span class="meta-item">🏢 TECDATA ENGINEERING</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/senior-conversational-ai-gecx-engineer/of-i3a1db1f1f74b64a50dddc30aa2b36b" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Senior Conversational AI / GECX Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 DEVOTEAM</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=ad737ef4fc5bc281" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Sr Data Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Alcobendas, Madrid provincia</span><span class="meta-item">🏢 Keyrus Spain</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 275 € a 350 € al día</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/back-end-engineer-developer-.net-azure-devops-ia-teletrabajo-madrid/of-i8fc721f0964dd5aab0f436cecaef11" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Back-end Engineer-Developer (.NET +Azure DevOps +IA) Teletrabajo en Madrid</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 SANDAV</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">56.000€ - 60.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=b20ff10c9f018a07" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Consultor/a SAP HCM nómina (PY)</div>
+          <div class="job-meta"><span class="meta-item">📍 28224 Pozuelo de Alarcón, Madrid provincia</span><span class="meta-item">🏢 Timestamp</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">Desde 30.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=64c71b4cc3ae884b" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Engineer Data Platforms (x|f|m)</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Sartorius</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/data-engineer-ibm-datastage-remoto/of-i016e2bbe2c4fc380a8483a3830b0c9" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data Engineer | IBM DataStage | Remoto</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 eXperience Ingeniería y Servicios</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">30.000€ - 40.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=470da1250a9ff47d" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ux-research" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ux-research">UX Research</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Design Researcher</div>
+          <div class="job-meta"><span class="meta-item">📍 28015 Madrid, Madrid provincia</span><span class="meta-item">🏢 Garaje de Ideas</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">36.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=f3c40535ea4df9e0" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Ingeniero/a de Integración de Capacidades IA Generativa y NLP</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Indra</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=ecc8f549d60f3d5a" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Ingeniero/a de Integración de Capacidades IA Generativa y NLP</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Minsait</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=8eae5d8882621beb" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Engineer Senior con Snowflake</div>
+          <div class="job-meta"><span class="meta-item">📍 28224 Pozuelo de Alarcón, Madrid provincia</span><span class="meta-item">🏢 Paradigma Digital S.L.</span><span class="meta-item">🗓️ 2026-11-30</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=e1f99ccdedcd7c00" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 28037 Madrid, Madrid provincia</span><span class="meta-item">🏢 TECDATA ENGINEERING</span><span class="meta-item">🗓️ 2026-11-30</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=0fecfffefa136c33" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Developer – Agentes de Inteligencia Artificial</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 Fistrek</span><span class="meta-item">🗓️ 2026-11-27</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=d30c7f560d8e1f63" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Consultor/a Senior de Nóminas (Payroll) con Cegid Peoplenet - Madrid</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid, Madrid provincia</span><span class="meta-item">🏢 EY</span><span class="meta-item">🗓️ 2026-11-27</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/las-rozas-de-madrid/data-ai-platform-engineer-architect-100-remoto/of-i2e67b6cb004e178cd4df8fd2824a07" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data &amp; AI Platform Engineer / Architect - 100% Remoto</div>
+          <div class="job-meta"><span class="meta-item">📍 Las Rozas de Madrid, Madrid</span><span class="meta-item">🏢 EXIS-TI</span><span class="meta-item">🗓️ 2026-11-27</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=21a98a5d50a6c9bc" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Junior Gas &amp; Power Data Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 28046 Madrid, Madrid provincia</span><span class="meta-item">🏢 MET Group</span><span class="meta-item">🗓️ 2026-11-27</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/madrid/ai-native-operating-model-and-agent-engineer-h-x-m/of-ibd1c22a82b4dabbdf23da917bd6f9a" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="madrid" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
           <div class="job-title">AI Native Operating Model and Agent Engineer (H/X/M)</div>
-          <div class="job-meta">
-            <span class="meta-item">📍 Madrid</span>
-            <span class="meta-item">🏢 Empresa confidencial</span>
-            
-          </div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Experis IT</span><span class="meta-item">🗓️ 2026-11-26</span></div>
         </div>
         <div class="job-right">
-          <span class="salary-badge target">36.000€ - 60.000€ Bruto/año</span>
-          <span class="apply-link">
-            Ver oferta
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </span>
+          <span class="salary-badge">36.000€ - 60.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
         </div>
       </a>
 
-      <a href="https://www.infojobs.net/malaga/ai-frontend-engineer/of-ide512a5c9d4d4ab503c0130f96ef4c" target="_blank" class="job-card" data-category="ai-engineer">
+      <a href="https://www.infojobs.net/madrid/data-engineer-100-remoto-tvg/of-ib61d5143aa4e658a88cba097cf57e8" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="madrid" data-remote="1">
         <div class="job-main">
-          <div class="job-tags">
-            <span class="tag level">2–5 años · Mid/Senior</span>
-            <span class="tag category">AI & Datos</span>
-            
-            <span class="tag portal-infojobs">InfoJobs</span>
-          </div>
-          <div class="job-title">AI Frontend Engineer</div>
-          <div class="job-meta">
-            <span class="meta-item">📍 Málaga</span>
-            <span class="meta-item">🏢 Empresa confidencial</span>
-            
-          </div>
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Madrid</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">DATA ENGINEER (100% remoto) Ref: TVG</div>
+          <div class="job-meta"><span class="meta-item">📍 Madrid</span><span class="meta-item">🏢 Abalia</span><span class="meta-item">🗓️ 2026-11-24</span></div>
         </div>
         <div class="job-right">
-          <span class="salary-badge target">40.000 € – 45.000 € (Banda objetivo)</span>
-          <span class="apply-link">
-            Ver oferta
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </span>
+          <span class="salary-badge">25.000€ - 28.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
         </div>
       </a>
 
-      <a href="https://www.infojobs.net/madrid/ingeniero-ia-agentica-ai-agent-engineer/of-ic7b5e39e0a42c288aa57db6d6ddc6a" target="_blank" class="job-card" data-category="ai-engineer">
+      <a href="https://www.infojobs.net/sant-cugat-del-valles/consultor-genesys-cloud-automatizacion-ia-bcn/of-i2c6f428bcb42c6a648c7b5c050a724" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
         <div class="job-main">
-          <div class="job-tags">
-            <span class="tag level">2–5 años · Mid/Senior</span>
-            <span class="tag category">AI Engineer & LLMs</span>
-            
-            <span class="tag portal-infojobs">InfoJobs</span>
-          </div>
-          <div class="job-title">Ingeniero de IA Agéntica / AI Agent Engineer</div>
-          <div class="job-meta">
-            <span class="meta-item">📍 Madrid</span>
-            <span class="meta-item">🏢 Empresa confidencial</span>
-            
-          </div>
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Consultor/a Genesys Cloud – Automatización e IA (BCN)</div>
+          <div class="job-meta"><span class="meta-item">📍 Sant Cugat del Vallès, Barcelona</span><span class="meta-item">🏢 Azertium IT Global Services SL</span><span class="meta-item">🗓️ 2026-12-11</span></div>
         </div>
         <div class="job-right">
-          <span class="salary-badge target">40.000 € – 45.000 € (Banda objetivo)</span>
-          <span class="apply-link">
-            Ver oferta
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </span>
+          <span class="salary-badge">29.000€ - 30.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
         </div>
       </a>
 
-      <a href="https://www.infojobs.net/granollers/ai-engineer-ingeniero-inteligencia-artificial/of-if34c0407d5427ca09456adef3fd200" target="_blank" class="job-card" data-category="ai-engineer">
+      <a href="https://www.tecnoempleo.com/ingeniero-inteligencia-artificial-grupo-ns/python-javascript/rf-361d1c31523c739f7045" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
         <div class="job-main">
-          <div class="job-tags">
-            <span class="tag level">2–5 años · Mid/Senior</span>
-            <span class="tag category">AI Engineer & LLMs</span>
-            
-            <span class="tag portal-infojobs">InfoJobs</span>
-          </div>
-          <div class="job-title">AI Engineer – Ingeniero/a de Inteligencia Artificial</div>
-          <div class="job-meta">
-            <span class="meta-item">📍 Granollers</span>
-            <span class="meta-item">🏢 Empresa confidencial</span>
-            
-          </div>
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Ingeniero/a de Inteligencia Artificial</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona (Híbrido)</span><span class="meta-item">🏢 Grupo NS</span><span class="meta-item">🗓️ 2026-12-11</span></div>
         </div>
         <div class="job-right">
-          <span class="salary-badge target">40.000 € – 45.000 € (Banda objetivo)</span>
-          <span class="apply-link">
-            Ver oferta
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </span>
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/barcelona/responsable-transformacion-ia-con-ingles-alto/of-i98134dc304401e97a0a8fa790a3b67" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Responsable de Transformación IA con Inglés Alto</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona</span><span class="meta-item">🏢 Azertium IT Global Services SL</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=523e9fca8d6c4980" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Spring 2027 Internship Program - Machine Learning Engineer Intern</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 News Corp</span><span class="meta-item">🗓️ 2026-12-11</span><span class="meta-item">✉️ talentresourceteam@dowjones.com</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">10 € por hora</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=62273e7f9dd47fbf" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 08174 Sant Cugat del Vallès, Barcelona provincia</span><span class="meta-item">🏢 Leyton</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/arquitecto-ia-generativa-agentic-ai-serem/inteligencia-artificial-ia-gener/rf-f42914db02af0347a84d" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Arquitecto/a de IA Generativa &amp; Agentic AI</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona (Híbrido)</span><span class="meta-item">🏢 Serem</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/barcelona/ingeniero-inteligencia-artificial-con-3-anos-experiencia.-nivel-frances-avanzado-obligatorio-.-hibrido-barcelona./of-i72ee5a4cfd4b4894f6fe244257911b" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Ingeniero/a de Inteligencia Artificial con +3 años de experiencia. Nivel de francés avanzado (obligatorio). Híbrido en Barcelona.</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona</span><span class="meta-item">🏢 EXIS-TI</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=193d0f37f8cad1e0" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Lead AI Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 08174 Sant Cugat del Vallès, Barcelona provincia</span><span class="meta-item">🏢 Leyton</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=9d7d24dcf34ad0a1" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Senior AI Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 08174 Sant Cugat del Vallès, Barcelona provincia</span><span class="meta-item">🏢 Leyton</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=da9ab29e82d050fb" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Senior Analytics Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 08007 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 Adsmurai</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=3ac6d86f47ac0a23" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Spring 2027 Internship Program - Machine Learning Engineer Intern</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 Dow Jones</span><span class="meta-item">🗓️ 2026-12-10</span><span class="meta-item">✉️ talentresourceteam@dowjones.com</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">10 € por hora</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=9641c7a24ce91c23" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Engineer - Agentic Software Development - Industrial sector</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 ERNI</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=211d93548191c55a" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Engineer / AI Architect Agentic AI</div>
+          <div class="job-meta"><span class="meta-item">📍 08070 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 Grupo NS</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 43.000 € a 47.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/barcelona/cloud-platform-engineer-azure-terraform-databricks/of-i7483386a5a47ca97af743bda3466c8" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Barcelona</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Cloud Platform Engineer Azure Terraform Databricks</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona</span><span class="meta-item">🏢 GRUPO NS</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">33.000€ - 36.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=567fc78ff05bea46" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Generative AI Tech Lead</div>
+          <div class="job-meta"><span class="meta-item">📍 08014 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 AXA Partners</span><span class="meta-item">🗓️ 2026-12-09</span><span class="meta-item">✉️ globalhr@partners.axa</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=42cc0b5e55911914" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Senior AI Engineer - Python, SW and testing - Pharma Sector</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 ERNI</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=91928d6ba9ca96b4" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Engineer (Backend)</div>
+          <div class="job-meta"><span class="meta-item">📍 08009 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 innoit</span><span class="meta-item">🗓️ 2026-12-07</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=94286ca0cc55ceff" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Engineer - Agentic Software Development - Industrial sector</div>
+          <div class="job-meta"><span class="meta-item">📍 08002 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 ERNI Spain</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=ae1288a55300069c" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Senior AI Engineer - Python, SW and testing - Pharma Sector</div>
+          <div class="job-meta"><span class="meta-item">📍 08002 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 ERNI Spain</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/barcelona/ai-engineer-con-ingles-alto/of-if388ca894e436bbae4339de1daf32b" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">AI Engineer con Inglés Alto</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona</span><span class="meta-item">🏢 Azertium IT Global Services SL</span><span class="meta-item">🗓️ 2026-12-03</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=efbaba3ae95f1b07" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="responsible-ai" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-responsible-ai">Responsible / Human-Centered AI</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Governance Manager</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 News Corp</span><span class="meta-item">🗓️ 2026-12-03</span><span class="meta-item">✉️ talentresourceteam@dowjones.com</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 35.000 € a 55.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=af41252c9dde0baa" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Analytics Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 08830 Sant Boi de Llobregat, Barcelona provincia</span><span class="meta-item">🏢 Stark Future</span><span class="meta-item">🗓️ 2026-12-03</span><span class="meta-item">✉️ HR@starkfuture.com</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 35.000 € a 42.000 € al mes</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/business-analyst-ia-seguros-baoss/jira-confluence/rf-9f691d5ac2071343684c" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Business Analyst IA - Seguros</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona (Híbrido)</span><span class="meta-item">🏢 Baoss</span><span class="meta-item">🗓️ 2026-12-03</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=e4308037c359cc29" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="barcelona" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Barcelona</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Consultor/a Senior SAP HCM Payroll</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 Seidor</span><span class="meta-item">🗓️ 2026-12-03</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=28782efdc3abbefd" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Ingeniero/a de IA Generativa y Optimización de Modelos</div>
+          <div class="job-meta"><span class="meta-item">📍 08001 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 Mystery Project</span><span class="meta-item">🗓️ 2026-12-03</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=c82e2020ff41eee2" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Ingeniero/a sénior .NET e IA aplicada</div>
+          <div class="job-meta"><span class="meta-item">📍 08206 Sabadell, Barcelona provincia</span><span class="meta-item">🏢 zvoove Group GmbH</span><span class="meta-item">🗓️ 2026-12-03</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/esplugues-de-llobregat/ai-engineer-technical-business-analyst-ingles-c1-100-remoto-h-m-x/of-i939a026bb14e99863ac844bc649f26" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">AI Engineer / Technical Business Analyst Inglés C1 ? 100% Remoto (H/M/X)</div>
+          <div class="job-meta"><span class="meta-item">📍 Esplugues de Llobregat, Barcelona</span><span class="meta-item">🏢 Experis IT</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=95f2bf313a444074" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Engineer &amp; Analyst</div>
+          <div class="job-meta"><span class="meta-item">📍 08918 Badalona, Barcelona provincia</span><span class="meta-item">🏢 Primer Impacto</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">30.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=6de5f2a4379eeed4" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="barcelona" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Barcelona</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Expert Data Engineer - Microsoft Fabric</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 Seidor</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/barcelona/tecnico-transformacion-digital-ia/of-i60bc3b36e64890bed148016913bace" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">TÉCNICO/A DE TRANSFORMACIÓN DIGITAL - IA</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona</span><span class="meta-item">🏢 CRIBALIA</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">33.000€ - 40.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/ai-engineer-hays/inteligencia-artificial-nlp/rf-3a721f17b2c1036bb049" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">AI Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona (Híbrido)</span><span class="meta-item">🏢 HAYS</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=eca8a22d8889dcb5" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Engineer, Forward Deployed &amp; Product</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 Newtone.ai</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 60.000 € a 90.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/sabadell/data-engineer-ingeniero-datos/of-id36c27369040b9bc19c47fb5909b8e" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Barcelona</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data Engineer (Ingeniero/a de Datos)</div>
+          <div class="job-meta"><span class="meta-item">📍 Sabadell, Barcelona</span><span class="meta-item">🏢 Grupo Salas</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=78db2e1fbcd87724" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Engineer I, SCOT FO Science &amp; Tech, Network Design</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 Amazon Data Services Spain, S.L.U.</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=857e6d87b236210f" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Junior Data Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 GBfoods</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=1c1f652b9b64c2dc" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Lead Data Engineer, Data Governance/Privacy</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 The Knot Worldwide</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=4615432d3df7a7be" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="barcelona" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Barcelona</span><span class="tag remote">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Engineer – Azure / AWS EMR / Spark</div>
+          <div class="job-meta"><span class="meta-item">📍 08002 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 TECDATA ENGINEERING</span><span class="meta-item">🗓️ 2026-11-30</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=9b7cbf676fffa307" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Barcelona</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Experienced Data Engineer - CX:FMP (NPS) Team</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona, Barcelona provincia</span><span class="meta-item">🏢 Media Markt Saturn Th Services Barcelona</span><span class="meta-item">🗓️ 2026-11-30</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">De 40.000 € a 55.000 € al año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/barcelona/salesforce-developer-apex-lwc-integraciones-ingles-hibrido-cc/of-i654afcef96488a8b3c5d094d8e0e4c" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="integracion" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-integracion">Integración de datos</span><span class="tag area">Barcelona</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Salesforce Developer – Apex &amp; LWC (Integraciones)  + Inglés ( Hibrido) Ref CC</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona</span><span class="meta-item">🏢 Abalia</span><span class="meta-item">🗓️ 2026-11-30</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">33.000€ - 36.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/barcelona/data-engineer-sql-remoto/of-i990bee69204d8d9ff62a2b4807f4cb" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="barcelona" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Barcelona</span><span class="tag remote">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data engineer (SQL-Remoto)</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona</span><span class="meta-item">🏢 PSICOLOGIA 360</span><span class="meta-item">🗓️ 2026-11-25</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">25.000€ - 36.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/barcelona/consultor-integraciones-nominas-a3/of-i86bd8d1adf4a579913a9e20f09dfea" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="integracion" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-integracion">Integración de datos</span><span class="tag area">Barcelona</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Consultor/a de Integraciones de Nóminas (A3)</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona</span><span class="meta-item">🏢 ISPROX</span><span class="meta-item">🗓️ 2026-11-24</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">36.000€ - 40.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/barcelona/senior-ai-engineer-python-javascript-frances/of-i4064350c0e432ca4c77b98524a1ff8" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="barcelona" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Barcelona</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Senior AI Engineer | Python, JavaScript y Francés</div>
+          <div class="job-meta"><span class="meta-item">📍 Barcelona</span><span class="meta-item">🏢 COBSER CONSULTING</span><span class="meta-item">🗓️ 2026-11-24</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">50.000€ - 54.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/sevilla/consultor-nominas-rrhh-software/of-i069ce3607c49ffa7f8f95f10dd465a" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="andalucia" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Andalucía</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Consultor/a de nóminas y RRHH (software)</div>
+          <div class="job-meta"><span class="meta-item">📍 Sevilla</span><span class="meta-item">🏢 BERGER-LEVRAULT</span><span class="meta-item">🗓️ 2026-12-14</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">22.000€ - 26.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=9c21d50d9d95dcdf" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="andalucia" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Andalucía</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">AI Engineer (m/f/d)</div>
+          <div class="job-meta"><span class="meta-item">📍 Granada, Granada provincia</span><span class="meta-item">🏢 T-mobile</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/malaga/tecnico-automatizacion-inteligencia-artificial-junior/of-i211790a77042d8ac2f5231d2056ac2" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="andalucia" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Andalucía</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Técnico/a de Automatización e Inteligencia Artificial - Junior</div>
+          <div class="job-meta"><span class="meta-item">📍 Málaga</span><span class="meta-item">🏢 Be Find</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">1.400€ - 1.500€ Bruto/mes</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=fed52bfa07754486" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="andalucia" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Andalucía</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Desarrollador IA / AI Engineer Fullstack (Python &amp; React)</div>
+          <div class="job-meta"><span class="meta-item">📍 Málaga, Málaga provincia</span><span class="meta-item">🏢 Harmonia Labs</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">Desde 2.000 € al mes</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/malaga/data-engineer-python-databricks-sql-.-ingles-alto-proyecto-internacional/of-i1e702daffe4994bc77e55816896d42" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="andalucia" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Andalucía</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data Engineer (Python / Databricks / SQL). Inglés Alto Proyecto Internacional</div>
+          <div class="job-meta"><span class="meta-item">📍 Málaga</span><span class="meta-item">🏢 AgioGlobal Technology</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/malaga/data-engineer-databricks-python-sql-ingles-b2-h-m-x/of-ic64f726c7342bca6a5ec9be32592d1" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="andalucia" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Andalucía</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Data Engineer – Databricks, Python &amp; SQL + Inglés B2 (H/M/X)</div>
+          <div class="job-meta"><span class="meta-item">📍 Málaga</span><span class="meta-item">🏢 Experis IT</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=87f961194c1f400c" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="andalucia" data-remote="0">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Andalucía</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Engineer (m/f/d) PFS Admin &amp; Tool</div>
+          <div class="job-meta"><span class="meta-item">📍 Granada, Granada provincia</span><span class="meta-item">🏢 T-mobile</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/ai-test-automation-engineer-cas-training/qa-python/rf-d5471a64a23853ef964e" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">AI &amp; Test Automation Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 CAS TRAINING</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/ai-agents-engineer-python-cas-training/ia-agents-rag/rf-2c8f1c0dc2be53689d4f" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">AI Agents Engineer PYTHON</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 CAS TRAINING</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/data-engineer-dbt-baoss/azure-aws/rf-a7b61e33e23c03438d4e" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Data Engineer DBT</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Baoss</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/programador-python-ia-grupo-ns/aws/rf-6a981bbfe26b63a37844" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Programador/a Python/IA</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Grupo NS</span><span class="meta-item">🗓️ 2026-12-11</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/consultor-sap-hcm-cas-training/sap-hcm-abap/rf-1d441ea3a2c053e00544" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Consultor SAP HCM</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 CAS TRAINING</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/data-engineer-ibm-datastage-baoss/ibm-datastage-3-cp4d/rf-04fd1613c2fdc3988e43" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Data Engineer IBM DataStage</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Baoss</span><span class="meta-item">🗓️ 2026-12-10</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=6ff253a84babdcb6" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Data Scientist / Generative AI Engineer (LLM, RAG &amp; Agents)</div>
+          <div class="job-meta"><span class="meta-item">📍 En remoto</span><span class="meta-item">🏢 IT Partner España</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/head-of-data-ai-governance-gn/data/rf-38cf1b7ed21193c53744" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="responsible-ai" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-responsible-ai">Responsible / Human-Centered AI</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Head of Data &amp; AI Governance (gn)</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Control Expert GmbH</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/sap-solutions-architect-sap-btp-s-4hana-hcm-baoss/sap-btp-sap-s-4hana/rf-00ab157bd274332b3a41" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">SAP Solutions Architect - SAP BTP / S/4HANA / HCM</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Baoss</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/senior-ai-engineer-serem/ia-llms/rf-c7261e0d52abd3041f40" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Senior AI Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Serem</span><span class="meta-item">🗓️ 2026-12-09</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://es.indeed.com/viewjob?jk=9e98c5ba3628ddda" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Remoto</span><span class="tag portal-indeed">Indeed</span></div>
+          <div class="job-title">Senior Data Engineer (Microsoft Fabric)</div>
+          <div class="job-meta"><span class="meta-item">📍 En remoto</span><span class="meta-item">🏢 BVI Medical</span><span class="meta-item">🗓️ 2026-12-07</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/analista-programador-python-gcp-ia-baoss/flask-django/rf-8e87105d12d3c3e0194f" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Analista Programador/a Python + GCP + IA</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Baoss</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.infojobs.net/zaragoza/consultor-implantacion-nomina-remoto/of-i4a561840bc4a619c8167717feed076" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Remoto</span><span class="tag portal-infojobs">InfoJobs</span></div>
+          <div class="job-title">Consultor/a de Implantación Nómina (Remoto)</div>
+          <div class="job-meta"><span class="meta-item">📍 Zaragoza</span><span class="meta-item">🏢 ISPROX</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge">24.000€ - 30.000€ Bruto/año</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/senior-python-engineer-inteligencia-artificial-dig/llm-elasticsearch/rf-503e1f7d72f6835b5f4c" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Senior Python Engineer Inteligencia Artificial</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Digital Talent Agency</span><span class="meta-item">🗓️ 2026-12-04</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/consultor-sap-hcm-nomina-temporal-grupo-digital/sap-hcm-sap-ecc/rf-7e9c1508923bd3ba1d42" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Consultor/a SAP HCM Nomina (Temporal)</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Grupo Digital</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/consultor-senior-sap-hcm-baoss/sap-hcm-abap/rf-691d1f732297b3935644" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Consultor/a Senior SAP HCM</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Baoss</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/data-engineer-python-pyspark-aws-arelance/etl-big-data/rf-d3b3166f82e763c7564c" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="data-engineer" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-data-engineer">Data Engineer</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Data Engineer (Python - PySpark - AWS)</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Arelance</span><span class="meta-item">🗓️ 2026-12-02</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/especialista-middleware-servidores-aplicaciones-pa/apache-tomcat-oracle-we/rf-23da1bff121393cd474f" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="integracion" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-integracion">Integración de datos</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Especialista Middleware y Servidores Aplicaciones</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 PANEL Sistemas Informáticos</span><span class="meta-item">🗓️ 2026-12-01</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/consultor-sap-successfactors-learning-lms-grupo-di/sap-s-4hana-sap-success/rf-11f81921f298e3c8cc4d" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Consultor/a SAP SuccessFactors Learning (LMS)</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Grupo Digital</span><span class="meta-item">🗓️ 2026-11-30</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/consultor-sap-successfactors-michael-page/sap-hcm-s-4hana/rf-786a1fa6822673c6d64f" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="hcm" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-hcm">Implantación HCM / HRIS</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Consultor SAP SuccessFactors</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Michael Page</span><span class="meta-item">🗓️ 2026-11-27</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/fullstack-ia-microservicios-watson-grupo-digital/python-java/rf-65b6183d527593cdb843" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Fullstack IA &amp; Microservicios Watson</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Grupo Digital</span><span class="meta-item">🗓️ 2026-11-27</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/application-integration-engineer-java-grupo-digita/ibm-itx-service-now/rf-860413731228832ae94e" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="integracion" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-integracion">Integración de datos</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">Application &amp; Integration Engineer JAVA</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 Grupo Digital</span><span class="meta-item">🗓️ 2026-11-26</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.tecnoempleo.com/genai-engineer-epam-systems/google-cloud-platform-graph-algorithms/rf-47681fe6f26a93c45f4c" target="_blank" rel="noopener noreferrer" class="job-card"
+         data-profile="ia-aplicada" data-area="remoto" data-remote="1">
+        <div class="job-main">
+          <div class="job-tags"><span class="tag p-ia-aplicada">IA aplicada</span><span class="tag area">Remoto</span><span class="tag portal-tecno">Tecnoempleo</span></div>
+          <div class="job-title">GenAI Engineer</div>
+          <div class="job-meta"><span class="meta-item">📍 100% En remoto</span><span class="meta-item">🏢 EPAM Systems</span><span class="meta-item">🗓️ 2026-11-26</span></div>
+        </div>
+        <div class="job-right">
+          <span class="salary-badge muted">Salario no publicado</span>
+          <span class="apply-link">Ver oferta <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg></span>
         </div>
       </a>
     </div>
 
+    <footer>
+      <span>Actualizado: 14/12/2026 10:15</span>
+      <span>Indeed · InfoJobs · Tecnoempleo vía Apify</span>
+    </footer>
+  </div>
+
   <script>
-    function filterJobs(category, element) {
-      const buttons = document.querySelectorAll('.filter-btn');
-      buttons.forEach(btn => btn.classList.remove('active'));
-      element.classList.add('active');
+    const state = { profile: 'all', area: 'all' };
 
-      const cards = document.querySelectorAll('.job-card');
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const categories = card.getAttribute('data-category');
-        if (category === 'all' || categories.includes(category)) {
-          card.style.display = 'grid';
-          visibleCount++;
-        } else {
-          card.style.display = 'none';
-        }
+    function applyFilters() {
+      let visible = 0;
+      document.querySelectorAll('.job-card').forEach(card => {
+        const okProfile = state.profile === 'all' || card.dataset.profile === state.profile;
+        const okArea = state.area === 'all'
+          || card.dataset.area === state.area
+          || (state.area === 'remoto' && card.dataset.remote === '1');
+        const show = okProfile && okArea;
+        card.style.display = show ? 'grid' : 'none';
+        if (show) visible++;
       });
-
-      document.getElementById('jobCounter').textContent = `${visibleCount} ofertas encontradas`;
+      document.getElementById('jobCounter').textContent =
+        `${visible} oferta${visible === 1 ? '' : 's'}`;
     }
+
+    document.querySelectorAll('.filter-group').forEach(group => {
+      group.addEventListener('click', event => {
+        const btn = event.target.closest('.filter-btn');
+        if (!btn) return;
+        group.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state[group.dataset.filter] = btn.dataset.value;
+        applyFilters();
+      });
+    });
   </script>
 </body>
 </html>
