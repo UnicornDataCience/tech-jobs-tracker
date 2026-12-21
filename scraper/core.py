@@ -98,6 +98,9 @@ _HCM_HR = _compile(config.HCM_RULES["hr_regex"])
 _HCM_VENDOR = _compile(config.HCM_RULES["vendor_regex"])
 _HCM_HR_SOFTWARE = _compile(config.HCM_RULES["hr_software_regex"])
 _HCM_SOFTWARE = _compile(config.HCM_RULES["software_regex"])
+_HCM_COMPANY = _compile(config.HCM_RULES["company_regex"])
+_HCM_EXCLUDE = _compile(config.HCM_RULES["exclude_regex"])
+_HCM_HR_ONLY_COMPANY = _compile(config.HCM_RULES["hr_only_company_regex"])
 # "Consultor/a", "Ingeniero/a", "Técnico(a)" -> "consultor", "ingeniero", "tecnico"
 _GENDER_RE = re.compile(r"\s?/\s?(a|as|o|os|e|es|x)\b|\((a|as|o|e)\)")
 
@@ -108,7 +111,8 @@ def _is_hcm(title: str, company: str, desc: str) -> bool:
     everything = f"{title} {company} {desc}"
     hr_in_title = bool(_HCM_HR.search(title) or _HCM_HR_SOFTWARE.search(title))
     vendor = bool(_HCM_VENDOR.search(everything) or _HCM_HR_SOFTWARE.search(everything))
-    hr_context = hr_in_title or (vendor and _HCM_HR.search(desc))
+    hr_context = (hr_in_title or (vendor and _HCM_HR.search(desc))
+                  or _HCM_HR_ONLY_COMPANY.search(company))
     software_context = vendor or _HCM_SOFTWARE.search(title) or _HCM_SOFTWARE.search(desc)
     return bool(hr_context and software_context)
 
@@ -131,6 +135,10 @@ def classify_profile(title: str, company: str = "", desc: str = "") -> str | Non
     for key in config.CLASSIFY_ORDER:
         if key == "hcm":
             if _is_hcm(t, c, d):
+                # Una oferta HCM de SAP o de una empresa que no es fabricante se
+                # descarta del todo (no se recoloca en otro perfil).
+                if _HCM_EXCLUDE.search(f"{t} {d}") or not _HCM_COMPANY.search(c):
+                    return None
                 return key
         elif _matches_profile(key, t, d):
             return key

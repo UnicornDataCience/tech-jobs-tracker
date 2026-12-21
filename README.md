@@ -59,6 +59,8 @@ Todo está en [`scraper/config.py`](scraper/config.py):
 - `PROFILES`: búsquedas que se envían a cada portal y expresiones regulares que deciden si un título encaja
   (con exclusiones y contexto obligatorio por perfil, p. ej. "integración" debe ir con software o datos).
 - `HCM_RULES`: reglas del perfil HCM (rol de implantación/consultoría + contexto de RRHH + contexto de software).
+  Solo entran ofertas publicadas por los fabricantes (Bizneo, Factorial, Endalia, Sage, Zoho y Lucca), no por consultoras ni partners,
+  y se descarta cualquier oferta HCM que mencione SAP (SuccessFactors, S/4HANA, Employee Central).
 - `LOCATIONS` / `REMOTE`: zonas aceptadas, su orden de preferencia, cómo se busca cada una en cada portal
   (p. ej. ciudades de Glassdoor para Andalucía) y cómo se detecta el teletrabajo.
 - `EXCLUDE_TITLE_REGEX`: títulos que se descartan siempre. Cada perfil puede tener además su `exclude_title_regex`

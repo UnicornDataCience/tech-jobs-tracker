@@ -223,6 +223,14 @@ HCM_RULES = {
     ),
     # Los proveedores que te interesan.
     "vendor_regex": r"\b(bizneo|endalia|sage|zoho|lucca|factorial)\b",
+    # Solo ofertas de los propios fabricantes: la empresa que publica debe ser
+    # uno de ellos (no consultoras ni partners que los implantan).
+    "company_regex": r"\b(bizneo|endalia|sage|zoho|lucca|factorial)\b",
+    # Fabricantes que solo hacen software de RRHH: una oferta suya ya tiene
+    # contexto de RRHH aunque la descripción no lo diga (Sage y Zoho no).
+    "hr_only_company_regex": r"\b(bizneo|endalia|lucca|factorial)\b",
+    # SAP no interesa: una oferta HCM que lo menciona se descarta del todo.
+    "exclude_regex": r"\bsap\b|successfactors|s/?4 ?hana|employee central",
     # Otros software de RRHH habituales: cuentan como contexto de RRHH y de software.
     "hr_software_regex": (
         r"successfactors|workday|peoplenet|meta4|a3nom|a3innuva|a3equipo|\bekon\b|personio|"
