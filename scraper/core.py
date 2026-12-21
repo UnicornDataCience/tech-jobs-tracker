@@ -246,17 +246,44 @@ def is_closed(tracking: dict, job: dict, closed_urls: set[str] | None = None) ->
     return bool(closed_urls) and job.get("url") in closed_urls
 
 
+def reclassify_jobs(jobs: list[dict], tracking: dict, today: date | None = None) -> tuple[list[dict], int]:
+    """Vuelve a aplicar los filtros de perfil a las ofertas guardadas.
+
+    Si se ajusta un filtro en config.py, las ofertas que ya no encajan salen del
+    listado (quedan como "retirada" en el registro) y las demás se reasignan a
+    su perfil actual. Devuelve (ofertas, retiradas).
+    """
+    kept, dropped = [], []
+    for job in jobs:
+        profile = classify_profile(job["title"], job.get("company", ""), job.get("description", ""))
+        if profile:
+            job["profile"] = profile
+            kept.append(job)
+        else:
+            dropped.append(job)
+    close_jobs(tracking, dropped, RETIRED, "ya no encaja con los filtros de perfil", today)
+    return kept, len(dropped)
+
+
 def merge_jobs(existing: list[dict], new: list[dict], tracking: dict,
-               today: date | None = None) -> tuple[list[dict], dict[str, int]]:
+               today: date | None = None,
+               keep_alive_tracked: bool = False) -> tuple[list[dict], dict[str, int]]:
     """Une las ofertas nuevas con las guardadas.
 
     - Una oferta ya cargada no se duplica: se actualiza su "última vez vista".
     - Una oferta caducada o retirada (según el registro) no vuelve a entrar.
     - Las que llevan más de MAX_AGE_DAYS sin aparecer se retiran.
+    - keep_alive_tracked: las ofertas "tracked" (Indeed avisa cuando se cierran)
+      cuentan como vistas hoy, salvo que su publicación supere MAX_LISTING_DAYS.
     Devuelve (ofertas, contadores).
     """
     today = today or date.today()
     iso = today.isoformat()
+    if keep_alive_tracked:
+        listing_cutoff = (today - timedelta(days=config.MAX_LISTING_DAYS)).isoformat()
+        for job in existing:
+            if job.get("tracked") and (job.get("published") or job.get("first_seen", "")) >= listing_cutoff:
+                job["last_seen"] = iso
     closed_urls = {e["url"] for e in tracking.values() if e.get("status") != ACTIVE}
     by_key: dict[str, dict] = {dedupe_key(j): j for j in existing}
     stats = {"nuevas": 0, "ya_cargadas": 0, "bloqueadas": 0, "retiradas": 0}

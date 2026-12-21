@@ -1,19 +1,21 @@
-"""Busca ofertas en Indeed, InfoJobs y Tecnoempleo vía Apify.
+"""Busca ofertas en Indeed, InfoJobs, Tecnoempleo, Glassdoor y Michael Page vía Apify.
 
-Solo se conservan las ofertas que encajan con uno de los perfiles de
-config.PROFILES y que están en Madrid, Barcelona, Andalucía o en remoto.
-El resultado se acumula en scraper/data/jobs.json.
+Se usa un actor de Apify por portal (ver config.APIFY_ACTORS). Solo se
+conservan las ofertas que encajan con uno de los perfiles de config.PROFILES y
+que están en Madrid, Barcelona, Andalucía o en remoto. El resultado se acumula
+en scraper/data/jobs.json.
 
 Uso:
     python scraper/scrape_jobs.py              # consulta Apify (gasta créditos)
     python scraper/scrape_jobs.py --reuse-raw  # reprocesa la última descarga, sin Apify
     python scraper/scrape_jobs.py --plan       # muestra las ejecuciones previstas y sale
-    python scraper/scrape_jobs.py --only indeed_hcm_madrid,infojobs_hcm   # solo algunas
+    python scraper/scrape_jobs.py --only indeed_zonas,michaelpage_hcm_1   # solo algunas
 """
 
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -31,87 +33,157 @@ import core
 API = "https://api.apify.com/v2"
 TERMINAL_STATUSES = {"SUCCEEDED", "FAILED", "ABORTED", "TIMED-OUT"}
 EMAIL_RE = re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}")
+INVENTORY_SCHEMA = "nomad-agent-simple-inventory-search-v2"
+INVENTORY_MAX_QUERIES = 20
 
 
 # ---------------------------------------------------------------------------
 # Plan de ejecuciones
 # ---------------------------------------------------------------------------
 
-def _indeed_from_days() -> str:
-    """Mayor valor admitido por Indeed (1, 3, 7, 14) que no supera POSTED_WITHIN_DAYS."""
-    allowed = [d for d in (1, 3, 7, 14) if d <= config.POSTED_WITHIN_DAYS]
-    return str(allowed[-1]) if allowed else "1"
+def _allowed(values: tuple[int, ...]) -> int:
+    """Mayor valor admitido que no supera POSTED_WITHIN_DAYS."""
+    ok = [v for v in values if v <= config.POSTED_WITHIN_DAYS]
+    return ok[-1] if ok else values[0]
 
 
-def _infojobs_since() -> str:
-    days = config.POSTED_WITHIN_DAYS
-    return "last-24-hours" if days <= 1 else "last-7-days" if days <= 7 else "last-15-days"
+def _chunks(values: list[str], size: int) -> list[list[str]]:
+    return [values[i:i + size] for i in range(0, len(values), size)] or [[]]
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", core.normalize(text)).strip("-")
+
+
+INDEED_MAX_QUERY_LEN = 200   # límite del actor por búsqueda
+
+
+def split_indeed_query(query: str, limit: int = INDEED_MAX_QUERY_LEN) -> list[str]:
+    """Parte 'title:(a or b or ...)' en varias búsquedas de menos de `limit` caracteres."""
+    m = re.fullmatch(r"\s*title:\((.*)\)\s*", query, re.S)
+    if not m or len(query) <= limit:
+        return [query]
+    terms = [t.strip() for t in re.split(r"\s+or\s+", m.group(1)) if t.strip()]
+    parts, current = [], []
+    for term in terms:
+        candidate = current + [term]
+        if current and len(f"title:({' or '.join(candidate)})") > limit:
+            parts.append(current)
+            current = [term]
+        else:
+            current = candidate
+    if current:
+        parts.append(current)
+    return [f"title:({' or '.join(p)})" for p in parts]
+
+
+def _indeed_runs() -> list[dict]:
+    queries = [q for p in config.PROFILES.values() for q in split_indeed_query(p["indeed_keyword"])]
+    days = _allowed((1, 3, 7, 14, 30))
+    base = {
+        "country": "ES",
+        "searchQueries": queries,
+        "maxItemsPerQuery": config.INDEED_MAX_ITEMS_PER_SEARCH,
+        "datePosted": "24h" if days == 1 else f"{days}d",
+        "sortBy": "date",
+        "descriptionFormat": "text",
+    }
+    if config.INDEED_TRACK_CLOSED:
+        # Solo ofertas nuevas + aviso de las cerradas desde la pasada anterior.
+        base.update(onlyNew=True, trackClosedJobs=True)
+    zones = [loc["indeed_location"] for loc in config.LOCATIONS]
+    runs = [
+        {"name": "indeed_zonas", "payload": {
+            **base, "locations": zones, "stateKey": "tracker-zonas",
+            "maxItems": config.INDEED_MAX_ITEMS_PER_SEARCH * len(queries) * len(zones)}},
+        {"name": f"indeed_{config.REMOTE['key']}", "payload": {
+            **base, "location": "", "remoteType": "remote", "stateKey": "tracker-remoto",
+            "maxItems": config.INDEED_MAX_ITEMS_PER_SEARCH * len(queries)}},
+    ]
+    for r in runs:
+        if not config.INDEED_TRACK_CLOSED:
+            r["payload"].pop("stateKey")
+        r["source"] = "indeed"
+    return runs
+
+
+def _inventory_runs(source: str, max_items: int) -> list[dict]:
+    """InfoJobs y Tecnoempleo: mismo formato de entrada (actores de nomad-agent)."""
+    queries = list(dict.fromkeys(q for p in config.PROFILES.values() for q in p["keywords"]))
+    chunks = _chunks(queries, INVENTORY_MAX_QUERIES)
+    zones = [z for loc in config.LOCATIONS for z in loc["inventory_locations"]]
+    runs = []
+    for ci, chunk in enumerate(chunks, 1):
+        suffix = f"_{ci}" if len(chunks) > 1 else ""
+        base = {
+            "schemaVersion": INVENTORY_SCHEMA,
+            "queries": chunk,
+            "maxItems": max_items,
+            "postedWithin": f"{config.POSTED_WITHIN_DAYS}d",
+            # Sin supresión de repetidas: queremos volver a ver las ofertas
+            # que siguen abiertas para actualizar su fecha de "última vez vista".
+            "dedupe": {"enabled": False, "key": ""},
+        }
+        runs.append({"name": f"{source}_zonas{suffix}", "source": source,
+                     "payload": {**base, "locations": zones}})
+        runs.append({"name": f"{source}_{config.REMOTE['key']}{suffix}", "source": source,
+                     "payload": {**base, "locations": ["ES"], "locationTypes": ["remote"]}})
+    return runs
+
+
+def _glassdoor_runs() -> list[dict]:
+    base = {"maxJobs": config.GLASSDOOR_MAX_ITEMS,
+            "fromAge": str(_allowed((1, 3, 7, 14, 30)))}
+    runs = []
+    for pkey, profile in config.PROFILES.items():
+        for qi, keyword in enumerate(profile["portal_keywords"], 1):
+            for loc in config.LOCATIONS:
+                for place in loc["glassdoor_locations"]:
+                    runs.append({
+                        "name": f"glassdoor_{pkey}_{qi}_{_slug(place.split(',')[0])}",
+                        "source": "glassdoor",
+                        "payload": {**base, "keyword": keyword, "location": place},
+                    })
+            runs.append({
+                "name": f"glassdoor_{pkey}_{qi}_{config.REMOTE['key']}",
+                "source": "glassdoor",
+                "payload": {**base, "keyword": keyword, "location": "Spain", "remoteWorkType": ["1"]},
+            })
+    return runs
+
+
+def _michaelpage_runs() -> list[dict]:
+    runs = []
+    seen: set[str] = set()
+    for pkey, profile in config.PROFILES.items():
+        for qi, keyword in enumerate(profile.get("michaelpage_keywords", []), 1):
+            if keyword in seen:   # la misma búsqueda sirve para varios perfiles
+                continue
+            seen.add(keyword)
+            runs.append({
+                "name": f"michaelpage_{pkey}_{qi}",
+                "source": "michaelpage",
+                "payload": {"keyword": keyword, "domain": "www.michaelpage.es",
+                            "results_wanted": config.MICHAELPAGE_MAX_ITEMS, "max_pages": 3,
+                            "includeJobDetails": True},
+            })
+    return runs
 
 
 def build_runs() -> list[dict]:
     """Lista de ejecuciones de actores Apify a lanzar."""
-    runs = []
-    remote_key = config.REMOTE["key"]
-    for pkey, profile in config.PROFILES.items():
-        if config.SOURCES_ENABLED.get("indeed"):
-            base = {"country": "ES", "keyword": profile["indeed_keyword"],
-                    "maxItems": config.INDEED_MAX_ITEMS, "sort": "date"}
-            for loc in config.LOCATIONS:
-                runs.append({
-                    "name": f"indeed_{pkey}_{loc['key']}",
-                    "source": "indeed",
-                    "payload": {**base, "location": loc["indeed_location"], "fromDays": _indeed_from_days()},
-                })
-            # En el modo básico del actor, "fromDays" anula el filtro "remote",
-            # así que aquí no se usa: la antigüedad se filtra después por fecha.
-            runs.append({
-                "name": f"indeed_{pkey}_{remote_key}",
-                "source": "indeed",
-                "payload": {**base, "location": "España", "remote": "remote"},
-            })
-        if config.SOURCES_ENABLED.get("infojobs"):
-            queries = profile["infojobs_queries"]
-            for qi, query in enumerate(queries, 1):
-                suffix = f"_q{qi}" if len(queries) > 1 else ""
-                base = {"query": query, "maxItems": config.INFOJOBS_MAX_ITEMS,
-                        "sortBy": "recent", "sinceDate": _infojobs_since()}
-                for loc in config.LOCATIONS:
-                    for province in loc["infojobs_provinces"]:
-                        runs.append({
-                            "name": f"infojobs_{pkey}{suffix}_{province}",
-                            "source": "infojobs",
-                            "payload": {**base, "province": province},
-                        })
-                runs.append({
-                    "name": f"infojobs_{pkey}{suffix}_{remote_key}",
-                    "source": "infojobs",
-                    "payload": {**base, "teleworking": ["remote-only"]},
-                })
-    if config.SOURCES_ENABLED.get("tecnoempleo"):
-        queries = list(dict.fromkeys(q for p in config.PROFILES.values() for q in p["tecnoempleo_queries"]))
-        # El actor admite como máximo 20 búsquedas por ejecución.
-        chunks = [queries[i:i + 20] for i in range(0, len(queries), 20)]
-        for ci, chunk in enumerate(chunks, 1):
-            suffix = f"_{ci}" if len(chunks) > 1 else ""
-            base = {
-                "schemaVersion": "nomad-agent-simple-inventory-search-v2",
-                "queries": chunk,
-                "maxItems": config.TECNOEMPLEO_MAX_ITEMS,
-                "postedWithin": f"{config.POSTED_WITHIN_DAYS}d",
-                # Sin supresión de repetidas: queremos volver a ver las ofertas
-                # que siguen abiertas para actualizar su fecha de "última vez vista".
-                "dedupe": {"enabled": False, "key": ""},
-            }
-            runs.append({
-                "name": f"tecnoempleo_zonas{suffix}",
-                "source": "tecnoempleo",
-                "payload": {**base, "locations": [loc["tecnoempleo_location"] for loc in config.LOCATIONS]},
-            })
-            runs.append({
-                "name": f"tecnoempleo_{remote_key}{suffix}",
-                "source": "tecnoempleo",
-                "payload": {**base, "locations": ["ES"], "locationTypes": ["remote"]},
-            })
+    enabled = config.SOURCES_ENABLED
+    runs: list[dict] = []
+    if enabled.get("indeed"):
+        runs += _indeed_runs()
+    if enabled.get("infojobs"):
+        runs += _inventory_runs("infojobs", config.INFOJOBS_MAX_ITEMS)
+    if enabled.get("tecnoempleo"):
+        runs += _inventory_runs("tecnoempleo", config.TECNOEMPLEO_MAX_ITEMS)
+    if enabled.get("glassdoor"):
+        runs += _glassdoor_runs()
+    if enabled.get("michaelpage"):
+        runs += _michaelpage_runs()
     return runs
 
 
@@ -131,32 +203,54 @@ def _request(url: str, token: str, payload: dict | None = None) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def run_actor(run: dict, token: str) -> list[dict]:
-    """Lanza un actor, espera a que termine y guarda los items en data/raw."""
+def _start_run(actor: str, payload: dict, token: str) -> dict:
+    """Arranca un actor; si se supera el límite de ejecuciones simultáneas del
+    plan de Apify, espera y vuelve a intentarlo."""
+    for attempt in range(20):
+        try:
+            return _request(f"{API}/acts/{actor}/runs?waitForFinish=60", token, payload)["data"]
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")
+            if exc.code == 402 and "concurrent" in body and attempt < 19:
+                time.sleep(20)
+                continue
+            raise urllib.error.HTTPError(exc.url, exc.code, body[:400], exc.headers, None)
+    raise RuntimeError("no se pudo arrancar el actor")
+
+
+def run_actor(run: dict, token: str) -> tuple[bool, list[dict]]:
+    """Lanza un actor, espera a que termine y guarda los items en data/raw.
+
+    Devuelve (terminó_bien, items).
+    """
     actor = config.APIFY_ACTORS[run["source"]]
     name = run["name"]
     try:
-        info = _request(f"{API}/acts/{actor}/runs?waitForFinish=60", token, run["payload"])["data"]
+        info = _start_run(actor, run["payload"], token)
         deadline = time.monotonic() + config.RUN_TIMEOUT_SECONDS
         while info["status"] not in TERMINAL_STATUSES and time.monotonic() < deadline:
             info = _request(f"{API}/actor-runs/{info['id']}?waitForFinish=60", token)["data"]
         if info["status"] != "SUCCEEDED":
+            if run["source"] == "michaelpage" and info.get("exitCode") == 91:
+                # El actor de Michael Page falla (código 91) cuando la búsqueda no da resultados.
+                print(f"[{name}] 0 ofertas descargadas (búsqueda sin resultados)")
+                return True, []
             print(f"[{name}] La ejecución terminó con estado {info['status']}")
-            return []
+            return False, []
         items = _request(f"{API}/datasets/{info['defaultDatasetId']}/items?format=json&clean=true", token)
     except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:400]
+        detail = exc.msg if exc.fp is None else exc.read().decode("utf-8", errors="replace")[:400]
         print(f"[{name}] Error HTTP {exc.code}: {detail}")
-        return []
-    except (urllib.error.URLError, KeyError, ValueError, TimeoutError) as exc:
+        return False, []
+    except (urllib.error.URLError, KeyError, ValueError, TimeoutError, RuntimeError) as exc:
         print(f"[{name}] Error: {exc}")
-        return []
+        return False, []
     if not isinstance(items, list):
         items = []
     core.RAW_DIR.mkdir(parents=True, exist_ok=True)
     (core.RAW_DIR / f"{name}.json").write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[{name}] {len(items)} ofertas descargadas")
-    return items
+    return True, items
 
 
 # ---------------------------------------------------------------------------
@@ -189,80 +283,87 @@ def _money_range(lo: Any, hi: Any, period: str = "") -> str:
         except (TypeError, ValueError):
             return ""
     parts = [p for p in (fmt(lo), fmt(hi)) if p]
+    period = {"year": "al año", "annual": "al año", "month": "al mes", "monthly": "al mes",
+              "hour": "por hora", "hourly": "por hora"}.get(core.normalize(period), period)
     return f"{' – '.join(parts)} {period}".strip() if parts else ""
 
 
+def _strip_html(text: str) -> str:
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text or ""))).strip()
+
+
 def _indeed(item: dict) -> dict:
-    salary = item.get("salary") if isinstance(item.get("salary"), dict) else {}
-    arrangement = item.get("workArrangement") if isinstance(item.get("workArrangement"), dict) else {}
-    remote_hint = " ".join(filter(None, [
-        "remote" if arrangement.get("isRemote") else "",
-        core.text_of(arrangement.get("remoteWorkType")),
-        core.text_of(arrangement.get("locationType")),
-    ]))
-    url = core.text_of(_get(item, "urls", "indeed"))
-    if not url and item.get("id"):
-        url = f"https://es.indeed.com/viewjob?jk={item['id']}"
     return {
         "title": core.text_of(item.get("title")),
-        "company": core.text_of(_get(item, "company", "name")),
-        "location": core.text_of(_get(item, "location", "formatted")) or core.text_of(item.get("location")),
-        "url": url,
-        "salary": core.text_of(salary.get("text"))
-                  or _money_range(salary.get("min") or salary.get("exact"), salary.get("max"),
-                                  core.text_of(salary.get("period"))),
-        "published": _date(_get(item, "dates", "posted")),
-        "description": core.text_of(_get(item, "description", "text")) or core.text_of(item.get("snippet")),
-        "remote_hint": remote_hint,
+        "company": core.text_of(item.get("companyName")),
+        "location": core.text_of(item.get("location")) or core.text_of(item.get("city")),
+        "url": core.text_of(item.get("url")),
+        "salary": core.text_of(item.get("salaryText"))
+                  or _money_range(item.get("salaryMin"), item.get("salaryMax"),
+                                  core.text_of(item.get("salaryPeriod"))),
+        "published": _date(item.get("publishedAt")) or _date(item.get("dateOnIndeed")),
+        "description": core.text_of(item.get("descriptionText")) or core.text_of(item.get("snippet")),
+        "remote_hint": "remote" if item.get("isRemote") or item.get("remoteType") == "remote" else "",
     }
 
 
-def _infojobs(item: dict) -> dict:
-    city = core.text_of(item.get("city"))
-    province = core.text_of(_get(item, "province", "value"))
-    location = city if not province or normalize_eq(city, province) else f"{city}, {province}".strip(", ")
-    telework = core.text_of(_get(item, "teleworking", "value"))
+def _inventory(item: dict) -> dict:
+    """InfoJobs y Tecnoempleo (actores de nomad-agent, formato común)."""
+    work_type = core.text_of(item.get("workType"))
     return {
         "title": core.text_of(item.get("title")),
-        "company": core.text_of(_get(item, "author", "name")),
-        "location": location,
-        "url": core.text_of(item.get("link")),
-        "salary": core.text_of(item.get("salaryDescription"))
-                  or _money_range(_get(item, "salaryMin", "value"), _get(item, "salaryMax", "value"),
-                                  core.text_of(_get(item, "salaryPeriod", "value"))),
-        "published": _date(item.get("published")),
-        "description": core.text_of(item.get("requirementMin")) or core.text_of(item.get("description")),
-        # InfoJobs: "Solo teletrabajo", "Híbrido" o "Presencial".
-        "remote_hint": "remote" if "solo teletrabajo" in core.normalize(telework) else "",
+        "company": core.text_of(item.get("company")),
+        "location": core.text_of(item.get("locations")),
+        "url": core.text_of(item.get("url")),
+        "salary": core.text_of(item.get("salary")),
+        "published": _date(item.get("postedAt")),
+        "description": core.text_of(item.get("description")),
+        "remote_hint": "remote" if work_type == "remote" else "",
     }
 
 
-def _generic(item: dict) -> dict:
-    """Tecnoempleo y cualquier otro portal: prueba los nombres de campo habituales."""
-    remote_hint = " ".join(
-        core.text_of(v) if not isinstance(v, bool) else ("remote" if v else "")
-        for k, v in item.items()
-        if any(s in k.lower() for s in ("remot", "telework", "worktype", "locationtype", "workplace", "modalit"))
-    )
+def _glassdoor(item: dict) -> dict:
+    profile = item.get("profile") if isinstance(item.get("profile"), dict) else {}
+    loc = item.get("location") if isinstance(item.get("location"), dict) else {}
+    comp = item.get("compensation") if isinstance(item.get("compensation"), dict) else {}
+    remote_types = " ".join(core.text_of(v) for v in profile.get("remoteWorkTypes") or [])
     return {
-        "title": core.first_of(item, "title", "jobTitle", "positionName"),
-        "company": core.first_of(item, "company", "companyName", "employer", "hiringOrganization"),
-        "location": core.first_of(item, "location", "locations", "city", "province", "region"),
-        "url": core.first_of(item, "url", "link", "applyUrl", "jobUrl"),
-        "salary": core.first_of(item, "salary", "salaryText", "salaryRange")
-                  or _money_range(item.get("salaryMin"), item.get("salaryMax")),
-        "published": next((d for d in (_date(item.get(k)) for k in
-                          ("postedAt", "datePosted", "publishedAt", "published", "date", "firstSeenAt")) if d), ""),
-        "description": core.first_of(item, "description", "descriptionText", "requirements", "snippet"),
-        "remote_hint": remote_hint,
+        "title": core.text_of(profile.get("title")),
+        "company": core.text_of(_get(item, "employer", "name")),
+        "location": ", ".join(p for p in (core.text_of(loc.get("city")) or core.text_of(loc.get("name")),
+                                          core.text_of(loc.get("state"))) if p),
+        "url": core.text_of(item.get("url")),
+        "salary": _money_range(comp.get("salaryMin"), comp.get("salaryMax"), core.text_of(comp.get("period"))),
+        "published": _date(profile.get("postedDate")),
+        "description": _strip_html(core.text_of(profile.get("description")))
+                       or core.text_of(profile.get("descriptionSnippet")),
+        "remote_hint": "remote" if re.search(r"remote", remote_types, re.I) else "",
     }
 
 
-def normalize_eq(a: str, b: str) -> bool:
-    return core.normalize(a).strip() == core.normalize(b).strip()
+def _michaelpage(item: dict) -> dict:
+    nature = core.text_of(item.get("job_nature"))
+    remote = item.get("job_location_type") == "TELECOMMUTE" and not re.search(r"h[ií]brid", nature, re.I)
+    return {
+        "title": core.text_of(item.get("title")),
+        # Michael Page es la consultora; el cliente final no se publica.
+        "company": "Michael Page (cliente confidencial)",
+        "location": core.text_of(item.get("location")),
+        "url": core.text_of(item.get("url")),
+        "salary": core.text_of(item.get("salary")),
+        "published": _date(item.get("date_posted")),
+        "description": core.text_of(item.get("description_text")) or core.text_of(item.get("summary")),
+        "remote_hint": f"remote {nature}" if remote else nature,
+    }
 
 
-PARSERS = {"indeed": (_indeed, "Indeed"), "infojobs": (_infojobs, "InfoJobs"), "tecnoempleo": (_generic, "Tecnoempleo")}
+PARSERS = {
+    "indeed": (_indeed, "Indeed"),
+    "infojobs": (_inventory, "InfoJobs"),
+    "tecnoempleo": (_inventory, "Tecnoempleo"),
+    "glassdoor": (_glassdoor, "Glassdoor"),
+    "michaelpage": (_michaelpage, "Michael Page"),
+}
 
 
 def normalize_item(source: str, item: dict) -> dict:
@@ -280,11 +381,16 @@ def normalize_item(source: str, item: dict) -> dict:
     return job
 
 
+def is_closed_item(source: str, item: dict) -> bool:
+    """Indeed marca así las ofertas entregadas antes que ya se han cerrado."""
+    return source == "indeed" and (item.get("changeStatus") == "closed" or item.get("isExpired") is True)
+
+
 def filter_and_classify(source: str, items: list[dict], today: date | None = None) -> list[dict]:
     oldest = ((today or date.today()) - timedelta(days=config.POSTED_WITHIN_DAYS)).isoformat()
     kept = []
     for item in items:
-        if not isinstance(item, dict):
+        if not isinstance(item, dict) or is_closed_item(source, item):
             continue
         job = normalize_item(source, item)
         hint = job.pop("remote_hint")
@@ -299,8 +405,14 @@ def filter_and_classify(source: str, items: list[dict], today: date | None = Non
         if not area:
             continue
         job.update(profile=profile, area=area, remote=is_remote)
+        if source == "indeed" and config.INDEED_TRACK_CLOSED:
+            job["tracked"] = True   # Indeed avisará cuando se cierre
         kept.append(job)
     return kept
+
+
+def closed_urls(source: str, items: list[dict]) -> set[str]:
+    return {core.text_of(i.get("url")) for i in items if isinstance(i, dict) and is_closed_item(source, i)}
 
 
 # ---------------------------------------------------------------------------
@@ -325,16 +437,20 @@ def main() -> int:
         runs = [r for r in runs if r["name"] in wanted]
     if args.plan:
         for r in runs:
-            print(f"{r['name']:<32} {json.dumps(r['payload'], ensure_ascii=False)}")
-        print(f"\nTotal: {len(runs)} ejecuciones de Apify")
+            print(f"{r['name']:<36} {json.dumps(r['payload'], ensure_ascii=False)}")
+        by_source: dict[str, int] = {}
+        for r in runs:
+            by_source[r["source"]] = by_source.get(r["source"], 0) + 1
+        print(f"\nTotal: {len(runs)} ejecuciones de Apify "
+              f"({', '.join(f'{k}: {v}' for k, v in by_source.items())})")
         return 0
 
-    results: list[tuple[str, list[dict]]] = []
+    results: list[tuple[dict, bool, list[dict]]] = []
     if args.reuse_raw:
         for r in runs:
             path = core.RAW_DIR / f"{r['name']}.json"
             if path.exists():
-                results.append((r["source"], json.loads(path.read_text(encoding="utf-8"))))
+                results.append((r, True, json.loads(path.read_text(encoding="utf-8"))))
         if not results:
             print(f"No hay datos en {core.RAW_DIR}. Ejecuta primero sin --reuse-raw.")
             return 1
@@ -347,29 +463,48 @@ def main() -> int:
         print(f"Lanzando {len(runs)} ejecuciones de Apify ({config.MAX_PARALLEL_RUNS} en paralelo)...")
         with ThreadPoolExecutor(max_workers=config.MAX_PARALLEL_RUNS) as pool:
             fetched = list(pool.map(lambda r: run_actor(r, token), runs))
-        results = [(r["source"], items) for r, items in zip(runs, fetched)]
+        results = [(r, ok, items) for r, (ok, items) in zip(runs, fetched)]
 
-    new_jobs = []
-    for source, items in results:
-        new_jobs.extend(filter_and_classify(source, items))
-    total_raw = sum(len(items) for _, items in results)
+    new_jobs: list[dict] = []
+    closed: set[str] = set()
+    for run, _, items in results:
+        new_jobs.extend(filter_and_classify(run["source"], items))
+        closed |= closed_urls(run["source"], items)
+    total_raw = sum(len(items) for _, _, items in results)
+
+    # Indeed solo devuelve lo nuevo: las ofertas que ya teníamos siguen abiertas
+    # mientras no las marque como cerradas (y si sus ejecuciones han ido bien).
+    indeed_runs = [ok for r, ok, _ in results if r["source"] == "indeed"]
+    indeed_ok = (config.INDEED_TRACK_CLOSED and not args.reuse_raw
+                 and len(indeed_runs) == len(_indeed_runs()) and all(indeed_runs))
 
     tracking = core.load_tracking()
+    existing = core.load_jobs()
     if not tracking:
         # Primera vez con registro: las ofertas ya guardadas cuentan como cargadas.
-        for job in core.load_jobs():
+        for job in existing:
             core.track(tracking, job, core.ACTIVE, job.get("last_seen", date.today().isoformat()))
-    merged, stats = core.merge_jobs(core.load_jobs(), new_jobs, tracking)
+    existing, reclassified_out = core.reclassify_jobs(existing, tracking)
+    if reclassified_out:
+        print(f"{reclassified_out} ofertas guardadas ya no encajan con los filtros y se retiran")
+    closed_jobs = [j for j in existing if j["url"] in closed]
+    core.close_jobs(tracking, closed_jobs, core.EXPIRED, "Indeed la da por cerrada")
+    existing = [j for j in existing if j["url"] not in closed]
+    merged, stats = core.merge_jobs(existing, new_jobs, tracking, keep_alive_tracked=indeed_ok)
     jobs = core.sort_jobs(merged)
     core.save_jobs(jobs)
     core.save_tracking(tracking)
 
+    failed = [r["name"] for r, ok, _ in results if not ok]
     print(f"\n{total_raw} ofertas descargadas -> {len(new_jobs)} encajan con tus perfiles y zonas")
     print(f"  nuevas: {stats['nuevas']} | ya cargadas (no se duplican): {stats['ya_cargadas']} | "
-          f"caducadas/retiradas antes (no vuelven): {stats['bloqueadas']} | retiradas hoy: {stats['retiradas']}")
+          f"caducadas/retiradas antes (no vuelven): {stats['bloqueadas']} | "
+          f"cerradas en Indeed: {len(closed_jobs)} | retiradas hoy: {stats['retiradas']}")
+    if failed:
+        print(f"  ejecuciones fallidas: {', '.join(failed)}")
     print(f"{len(jobs)} ofertas guardadas en {core.JOBS_FILE}")
     for pkey, profile in config.PROFILES.items():
-        print(f"  {profile['label']:<26} {sum(j['profile'] == pkey for j in jobs)}")
+        print(f"  {profile['label']:<32} {sum(j['profile'] == pkey for j in jobs)}")
     print("\nSiguiente paso: python scraper/render_pages.py")
     return 0
 

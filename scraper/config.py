@@ -28,8 +28,13 @@ PROFILES = {
             '"integracion de datos" or "integración de datos" or "data integration" or '
             '"integraciones" or mulesoft or boomi)'
         ),
-        "infojobs_queries": ["integraciones"],
-        "tecnoempleo_queries": ["integration consultant", "integration engineer", "integraciones", "integración de datos"],
+        # InfoJobs y Tecnoempleo: la oferta encaja si su título o descripción
+        # contiene todas las palabras de alguna de estas búsquedas.
+        "keywords": ["integration consultant", "integration engineer", "integraciones", "integración de datos", "data integration", "mulesoft", "boomi"],
+        # Glassdoor: una ejecución por búsqueda y zona.
+        "portal_keywords": ["consultor integraciones", "integration consultant"],
+        # Michael Page: solo búsquedas que su web reconoce (una sin resultados da error).
+        "michaelpage_keywords": ["integraciones", "integration"],
         # Título que identifica el perfil.
         "title_regex": (
             r"integra(cion|ciones|tion|tions|dor|dora)\b|\betl\b|\bipaas\b|"
@@ -56,8 +61,13 @@ PROFILES = {
             'title:("data engineer" or "ingeniero de datos" or "ingeniera de datos" or '
             '"ingeniero/a de datos" or "analytics engineer" or "big data engineer")'
         ),
-        "infojobs_queries": ["data engineer"],
-        "tecnoempleo_queries": ["data engineer", "ingeniero de datos"],
+        # InfoJobs y Tecnoempleo: la oferta encaja si su título o descripción
+        # contiene todas las palabras de alguna de estas búsquedas.
+        "keywords": ["data engineer", "ingeniero de datos", "ingeniera de datos", "analytics engineer"],
+        # Glassdoor: una ejecución por búsqueda y zona.
+        "portal_keywords": ["data engineer", "ingeniero de datos"],
+        # Michael Page: solo búsquedas que su web reconoce (una sin resultados da error).
+        "michaelpage_keywords": ["data engineer"],
         "title_regex": (
             r"data engineer|ingenier[oa]s? de datos|analytics engineer|"
             r"big data (engineer|developer|architect)|ingenier[oa]s? big data|"
@@ -74,8 +84,13 @@ PROFILES = {
             '"consultor/a de implantación" or "consultor implantación" or '
             '"consultor funcional RRHH" or "HR systems" or "nóminas" or payroll)'
         ),
-        "infojobs_queries": ["implantación nóminas", "HCM"],
-        "tecnoempleo_queries": ["HCM", "HRIS", "Bizneo", "Endalia", "Factorial", "Lucca", "Zoho People", "Sage nóminas"],
+        # InfoJobs y Tecnoempleo: la oferta encaja si su título o descripción
+        # contiene todas las palabras de alguna de estas búsquedas.
+        "keywords": ["HCM", "HRIS", "Bizneo", "Endalia", "Factorial", "Lucca", "Zoho People", "Sage nóminas", "implantación nóminas"],
+        # Glassdoor: una ejecución por búsqueda y zona.
+        "portal_keywords": ["consultor implantación RRHH", "HRIS"],
+        # Michael Page: solo búsquedas que su web reconoce (una sin resultados da error).
+        "michaelpage_keywords": ["nominas", "payroll"],
         # Para HCM no basta con el título: ver HCM_RULES más abajo.
         "title_regex": None,
     },
@@ -87,12 +102,27 @@ PROFILES = {
             '"GenAI" or "generative AI" or "IA generativa" or "LLM" or "applied AI" or '
             '"IA aplicada" or "AI developer" or "machine learning engineer" or "ML engineer")'
         ),
-        "infojobs_queries": ["AI engineer"],
-        "tecnoempleo_queries": ["AI engineer", "GenAI", "LLM", "IA generativa"],
+        # InfoJobs y Tecnoempleo: la oferta encaja si su título o descripción
+        # contiene todas las palabras de alguna de estas búsquedas.
+        "keywords": ["AI engineer", "GenAI", "LLM", "IA generativa", "machine learning engineer", "ingeniero IA"],
+        # Glassdoor: una ejecución por búsqueda y zona.
+        "portal_keywords": ["AI engineer", "GenAI"],
+        # Michael Page: solo búsquedas que su web reconoce (una sin resultados da error).
+        "michaelpage_keywords": ["ai engineer", "inteligencia artificial"],
         "title_regex": (
             r"\b(ai|ia|genai|gen ai|llms?|nlp|rag|agentic|mlops)\b|"
             r"inteligencia artificial|artificial intelligence|"
             r"generative|generativa|machine learning|\bml engineer"
+        ),
+        # Puestos comerciales, de marketing o de etiquetado de datos que solo
+        # mencionan la IA (p. ej. "Business Development Representative – GenAI Ads").
+        "exclude_title_regex": (
+            r"\b(sales|ventas?|comercial|business develop\w*|bdr|sdr|"
+            r"account (executive|manager|director)|key account|representative|marketing|growth|"
+            r"seo|sem|ads|advertising|publicidad|copywriter|content|community manager|social media|"
+            r"customer success|preventa|pre-?sales|partner(ship)? (manager|development)|channel|"
+            r"desarrollo de negocio|captacion|telemarketing|recruit\w*|annotat\w*|labell?ing|"
+            r"evaluator|rater|ai trainer|data trainer)\b"
         ),
     },
     "behavioral": {
@@ -104,8 +134,13 @@ PROFILES = {
             '"behavioral economics" or "behavioral science" or "behavioral design" or '
             '"behavioural insights" or "nudge")'
         ),
-        "infojobs_queries": ["behavioral"],
-        "tecnoempleo_queries": ["behavioral"],
+        # InfoJobs y Tecnoempleo: la oferta encaja si su título o descripción
+        # contiene todas las palabras de alguna de estas búsquedas.
+        "keywords": ["behavioral", "behavioural", "economía del comportamiento", "ciencias del comportamiento"],
+        # Glassdoor: una ejecución por búsqueda y zona.
+        "portal_keywords": ["behavioral"],
+        # Michael Page: solo búsquedas que su web reconoce (una sin resultados da error).
+        "michaelpage_keywords": [],
         "title_regex": (
             r"behaviou?r(al)?|economia (del )?comportamiento|ciencias? (del )?comportamiento|"
             r"comportamental|nudge"
@@ -124,8 +159,13 @@ PROFILES = {
             '"investigador UX" or "investigadora UX" or "investigación de usuarios" or '
             '"design researcher" or "research ops" or "usabilidad" or "usability")'
         ),
-        "infojobs_queries": ["UX research"],
-        "tecnoempleo_queries": ["UX researcher", "user research"],
+        # InfoJobs y Tecnoempleo: la oferta encaja si su título o descripción
+        # contiene todas las palabras de alguna de estas búsquedas.
+        "keywords": ["UX researcher", "UX research", "user research", "investigador UX"],
+        # Glassdoor: una ejecución por búsqueda y zona.
+        "portal_keywords": ["UX researcher"],
+        # Michael Page: solo búsquedas que su web reconoce (una sin resultados da error).
+        "michaelpage_keywords": [],
         "title_regex": (
             r"ux research|ux researcher|user research|investigador[a]? (de )?(ux|usuarios?)|"
             r"investigacion (de )?usuarios?|design research|research ops|researchops|"
@@ -141,8 +181,13 @@ PROFILES = {
             '"human-centred AI" or "AI governance" or "gobernanza IA" or "gobernanza de la IA" or '
             '"trustworthy AI" or "AI safety" or "AI policy" or "AI Act" or "AI risk")'
         ),
-        "infojobs_queries": ["AI governance"],
-        "tecnoempleo_queries": ["AI governance", "IA responsable", "AI ethics"],
+        # InfoJobs y Tecnoempleo: la oferta encaja si su título o descripción
+        # contiene todas las palabras de alguna de estas búsquedas.
+        "keywords": ["AI governance", "AI ethics", "responsible AI", "gobernanza IA", "AI Act"],
+        # Glassdoor: una ejecución por búsqueda y zona.
+        "portal_keywords": ["AI governance", "responsible AI"],
+        # Michael Page: solo búsquedas que su web reconoce (una sin resultados da error).
+        "michaelpage_keywords": ["inteligencia artificial"],
         "title_regex": (
             r"responsible (ai|ia)|(ia|ai) responsable|(ai|ia) ethic|ethic(s|al)? (ai|ia)|"
             r"etica (de la |en )?(ia|ai|inteligencia artificial)|"
@@ -210,8 +255,8 @@ LOCATIONS = [
         "key": "madrid",
         "label": "Madrid",
         "indeed_location": "Madrid",
-        "infojobs_provinces": ["madrid"],
-        "tecnoempleo_location": "Madrid",
+        "inventory_locations": ["Madrid"],            # InfoJobs y Tecnoempleo
+        "glassdoor_locations": ["Madrid, Spain"],
         "regex": (
             r"madrid|alcobendas|las rozas|pozuelo|tres cantos|getafe|leganes|"
             r"alcala de henares|boadilla|majadahonda|san sebastian de los reyes|"
@@ -222,8 +267,8 @@ LOCATIONS = [
         "key": "barcelona",
         "label": "Barcelona",
         "indeed_location": "Barcelona",
-        "infojobs_provinces": ["barcelona"],
-        "tecnoempleo_location": "Barcelona",
+        "inventory_locations": ["Barcelona"],
+        "glassdoor_locations": ["Barcelona, Spain"],
         "regex": (
             r"barcelona|hospitalet|sant cugat|badalona|terrassa|sabadell|cornella|"
             r"el prat|castelldefels|mataro|granollers|esplugues|sant joan despi|viladecans"
@@ -233,11 +278,10 @@ LOCATIONS = [
         "key": "andalucia",
         "label": "Andalucía",
         "indeed_location": "Andalucía",
-        # InfoJobs filtra por provincia: una ejecución por provincia. Añade
-        # "granada", "cordoba", "cadiz", "almeria", "huelva" o "jaen" si quieres
-        # cubrir toda Andalucía (cada una es una ejecución más por perfil).
-        "infojobs_provinces": ["sevilla", "malaga"],
-        "tecnoempleo_location": "Andalucía",
+        "inventory_locations": ["Andalucía", "Sevilla", "Málaga", "Granada", "Córdoba",
+                                "Cádiz", "Almería", "Huelva", "Jaén"],
+        # Glassdoor no busca por comunidad: una ejecución por ciudad.
+        "glassdoor_locations": ["Sevilla, Spain", "Málaga, Spain"],
         "regex": (
             r"andalucia|sevilla|malaga|granada|cordoba|cadiz|almeria|huelva|jaen|"
             r"jerez|marbella|algeciras|dos hermanas|estepona|benalmadena|fuengirola|"
@@ -269,32 +313,50 @@ REMOTE = {
 # ---------------------------------------------------------------------------
 # Apify
 # ---------------------------------------------------------------------------
-# Por cada pasada:
-#   - Indeed: 7 perfiles × 4 zonas (Madrid, Barcelona, Andalucía, remoto) = 28
-#   - InfoJobs: una por búsqueda × (Madrid, Barcelona, 2 provincias andaluzas, remoto)
-#   - Tecnoempleo: zonas preferidas + remoto, en bloques de 20 búsquedas
-#     (límite del actor)
-# Los actores cobran por oferta devuelta (≈0,00005–0,001 $), así que el coste
-# depende sobre todo de los *_MAX_ITEMS. Usa --plan para ver el detalle.
+# Un actor por portal. Por cada pasada:
+#   - Indeed: 2 ejecuciones (zonas preferidas + remoto); cada una lanza todas
+#     las búsquedas de indeed_keyword en cada zona.
+#   - InfoJobs y Tecnoempleo: 2 ejecuciones cada uno (zonas + remoto), en
+#     bloques de 20 búsquedas (límite de los actores).
+#   - Glassdoor: una ejecución por búsqueda de portal_keywords y zona.
+#   - Michael Page: una ejecución por búsqueda de michaelpage_keywords (toda
+#     España; la zona se filtra después).
+# Todos cobran por oferta devuelta (≈0,00003–0,001 $) más un arranque
+# (0,01 $ en Indeed, casi nada en el resto). Usa --plan para ver el detalle.
 
 APIFY_ACTORS = {
-    "indeed": "kaix~indeed-scraper",
-    "infojobs": "igolaizola~infojobs-scraper",
+    "indeed": "nice_dev~indeed-jobs-scraper",
+    "infojobs": "nomad-agent~infojobs-scraper",
     "tecnoempleo": "nomad-agent~tecnoempleo-scraper",
+    "glassdoor": "kaix~glassdoor-jobs-scraper",
+    "michaelpage": "shahidirfan~Michaelpage-Jobs-Scraper",
 }
 
-SOURCES_ENABLED = {"indeed": True, "infojobs": True, "tecnoempleo": True}
+SOURCES_ENABLED = {
+    "indeed": True,
+    "infojobs": True,
+    "tecnoempleo": True,
+    "glassdoor": True,
+    "michaelpage": True,
+}
 
-INDEED_MAX_ITEMS = 15        # por perfil y zona
-INFOJOBS_MAX_ITEMS = 10      # por perfil y provincia
-TECNOEMPLEO_MAX_ITEMS = 50   # por ejecución (todas las búsquedas juntas)
+INDEED_MAX_ITEMS_PER_SEARCH = 15   # por búsqueda y zona
+INFOJOBS_MAX_ITEMS = 150           # por ejecución
+TECNOEMPLEO_MAX_ITEMS = 50         # por ejecución
+GLASSDOOR_MAX_ITEMS = 15           # por búsqueda y zona
+MICHAELPAGE_MAX_ITEMS = 20         # por búsqueda
 
-# Antigüedad máxima de las ofertas al buscarlas. Indeed solo admite 1, 3, 7 o
-# 14 días; InfoJobs 1, 7 o 15. Las ofertas con fecha más antigua se descartan.
+# Indeed recuerda qué ofertas entregó en pasadas anteriores: solo devuelve las
+# nuevas y avisa de las que se han cerrado desde entonces (que se eliminan del
+# listado). Las que siguen abiertas se mantienen sin volver a cobrarlas.
+INDEED_TRACK_CLOSED = True
+
+# Antigüedad máxima de las ofertas al buscarlas. Las ofertas con fecha más
+# antigua se descartan.
 POSTED_WITHIN_DAYS = 14
 
-MAX_PARALLEL_RUNS = 4        # ejecuciones de Apify simultáneas
-RUN_TIMEOUT_SECONDS = 600    # tiempo máximo de espera por ejecución
+MAX_PARALLEL_RUNS = 4        # ejecuciones simultáneas (el plan gratuito de Apify admite 5)
+RUN_TIMEOUT_SECONDS = 900    # tiempo máximo de espera por ejecución
 
 # ---------------------------------------------------------------------------
 # Datos guardados
@@ -302,6 +364,9 @@ RUN_TIMEOUT_SECONDS = 600    # tiempo máximo de espera por ejecución
 # Las ofertas se acumulan entre ejecuciones en scraper/data/jobs.json.
 # Una oferta que no vuelve a aparecer en MAX_AGE_DAYS días se descarta.
 MAX_AGE_DAYS = 21
+# Ofertas que Indeed sigue dando por abiertas: se retiran igualmente al cumplir
+# estos días desde su publicación.
+MAX_LISTING_DAYS = 60
 
 # Registro de seguimiento (scraper/data/seguimiento.json): guarda cada oferta
 # que ha pasado por el listado y su estado. Una oferta caducada o retirada no

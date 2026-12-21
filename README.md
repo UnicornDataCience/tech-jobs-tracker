@@ -15,7 +15,8 @@ Buscador personal de ofertas de empleo en España, centrado en **siete perfiles*
 Solo se guardan ofertas en estas zonas, en este orden de preferencia:
 **1. Madrid · 2. Barcelona · 3. Andalucía · 4. Remoto (España)**.
 
-Las ofertas se obtienen de **Indeed**, **InfoJobs** y **Tecnoempleo** mediante actores de [Apify](https://apify.com)
+Las ofertas se obtienen de **Indeed**, **InfoJobs**, **Tecnoempleo**, **Glassdoor** y **Michael Page** mediante actores de [Apify](https://apify.com)
+(uno por portal)
 y se publican en una única página estática (`index.html`) con filtros por perfil y por zona.
 
 ---
@@ -30,6 +31,7 @@ cp .env.example .env      # y pega tu APIFY_TOKEN en .env
 python scraper/scrape_jobs.py --plan     # ver qué búsquedas se lanzarán (no gasta créditos)
 python scraper/scrape_jobs.py            # buscar ofertas en Apify
 python scraper/scrape_jobs.py --only indeed_hcm_madrid,infojobs_hcm_q1_madrid   # solo algunas búsquedas
+python scraper/scrape_vendors.py         # ofertas de las webs de Bizneo, Factorial, Endalia, Sage, Zoho y Lucca
 python scraper/prune_expired.py          # quitar ofertas que ya no admiten candidatos
 python scraper/render_pages.py           # generar index.html
 ```
@@ -40,8 +42,14 @@ python scraper/render_pages.py           # generar index.html
   (`activa`, `caducada` o `retirada`). Una oferta ya cargada no se duplica (misma clave título + empresa, aunque venga de otro portal)
   y una caducada o retirada no vuelve a entrar aunque un portal la siga devolviendo.
 - `prune_expired.py` visita cada enlace: si el portal responde 404/410 o dice que la oferta está cerrada, la quita y la marca como
-  `caducada`. Indeed e InfoJobs bloquean estas comprobaciones automáticas; sus ofertas se retiran cuando dejan de aparecer.
+  `caducada`. Indeed e InfoJobs bloquean estas comprobaciones automáticas.
+- **Indeed avisa de sus ofertas cerradas** (`INDEED_TRACK_CLOSED`): su actor recuerda lo que entregó, devuelve solo las ofertas nuevas
+  y marca las que se han cerrado desde la pasada anterior, que se eliminan. Las demás siguen en el listado (hasta `MAX_LISTING_DAYS`).
 - Las respuestas originales de Apify se guardan en `scraper/data/raw/`. Con `python scraper/scrape_jobs.py --reuse-raw` puedes reprocesarlas (por ejemplo, después de cambiar un filtro) sin volver a gastar créditos.
+- `scrape_vendors.py` lee directamente las webs de empleo de los proveedores HCM (Bizneo, Factorial, Endalia, Sage, Zoho y Lucca),
+  sin Apify ni coste. Aplica los mismos filtros de perfil y zona; una oferta que desaparece de la web de su empresa se marca como `caducada`.
+  Con `--dry-run` muestra lo que encontraría sin guardar nada.
+- Cada pasada vuelve a clasificar las ofertas guardadas: las que ya no encajan con los filtros (p. ej. tras añadir una exclusión) se retiran.
 - `scraper/data/` no se sube a Git.
 
 ## ⚙️ Personalizar la búsqueda
@@ -52,14 +60,25 @@ Todo está en [`scraper/config.py`](scraper/config.py):
   (con exclusiones y contexto obligatorio por perfil, p. ej. "integración" debe ir con software o datos).
 - `HCM_RULES`: reglas del perfil HCM (rol de implantación/consultoría + contexto de RRHH + contexto de software).
 - `LOCATIONS` / `REMOTE`: zonas aceptadas, su orden de preferencia, cómo se busca cada una en cada portal
-  (p. ej. provincias de InfoJobs para Andalucía) y cómo se detecta el teletrabajo.
-- `EXCLUDE_TITLE_REGEX`: títulos que se descartan siempre.
+  (p. ej. ciudades de Glassdoor para Andalucía) y cómo se detecta el teletrabajo.
+- `EXCLUDE_TITLE_REGEX`: títulos que se descartan siempre. Cada perfil puede tener además su `exclude_title_regex`
+  (IA aplicada descarta puestos comerciales, de marketing, preventa, reclutamiento y etiquetado o evaluación de datos).
 - `*_MAX_ITEMS`, `POSTED_WITHIN_DAYS`, `MAX_AGE_DAYS`: volumen de cada búsqueda y antigüedad de las ofertas.
 
-Cada pasada completa lanza **72 ejecuciones de Apify**: 28 de Indeed (7 perfiles × 4 zonas), 40 de InfoJobs
-(8 búsquedas × Madrid, Barcelona, Sevilla, Málaga y remoto) y 4 de Tecnoempleo (bloques de 20 búsquedas × zonas/remoto).
-Los actores cobran por oferta devuelta, así que una pasada cuesta del orden de **0,40–0,60 $**. Para gastar menos, baja los `*_MAX_ITEMS`
-o desactiva portales en `SOURCES_ENABLED`.
+| Portal | Actor de Apify | Ejecuciones por pasada |
+| :--- | :--- | :--- |
+| Indeed | [`nice_dev/indeed-jobs-scraper`](https://apify.com/nice_dev/indeed-jobs-scraper) | 2 (zonas + remoto, todas las búsquedas en cada una) |
+| InfoJobs | [`nomad-agent/infojobs-scraper`](https://apify.com/nomad-agent/infojobs-scraper) | 4 (zonas + remoto, en bloques de 20 búsquedas) |
+| Tecnoempleo | [`nomad-agent/tecnoempleo-scraper`](https://apify.com/nomad-agent/tecnoempleo-scraper) | 4 (igual que InfoJobs) |
+| Glassdoor | [`kaix/glassdoor-jobs-scraper`](https://apify.com/kaix/glassdoor-jobs-scraper) | 60 (una por búsqueda y ciudad o remoto) |
+| Michael Page | [`shahidirfan/Michaelpage-Jobs-Scraper`](https://apify.com/shahidirfan/Michaelpage-Jobs-Scraper) | 7 (una por búsqueda, toda España) |
+
+Las búsquedas de cada perfil están en `PROFILES`: `indeed_keyword` (Indeed, troceada en búsquedas de menos de 200 caracteres),
+`keywords` (InfoJobs y Tecnoempleo), `portal_keywords` (Glassdoor) y `michaelpage_keywords` (Michael Page: solo términos
+que su web reconoce; una búsqueda sin resultados cuenta como 0 ofertas). Los actores cobran sobre todo por oferta devuelta; para gastar menos,
+baja los `*_MAX_ITEMS` o desactiva portales en `SOURCES_ENABLED`. Usa `--plan` para ver el detalle. Una pasada completa cuesta unos **0,40–0,50 $**
+y tarda 20–30 minutos. El plan gratuito de Apify admite 5 ejecuciones a la vez: el script lanza 4 y, si Apify
+rechaza alguna por ese límite, espera y la reintenta.
 
 ## 🗂️ Estructura
 
@@ -69,6 +88,7 @@ scraper/
   config.py                # perfiles, zonas y límites
   core.py                  # clasificación, ubicación y almacenamiento
   scrape_jobs.py           # descarga de Apify + filtrado
+  scrape_vendors.py        # webs de empleo de los proveedores HCM
   prune_expired.py         # elimina ofertas caducadas
   render_pages.py          # genera index.html
   template.html            # plantilla de la página
