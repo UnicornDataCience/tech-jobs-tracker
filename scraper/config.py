@@ -152,24 +152,30 @@ PROFILES = {
         ),
     },
     "ux-research": {
-        "label": "UX Research",
-        "description": "UX researcher, user research, investigación de usuarios",
+        "label": "UX Research / UX Design",
+        "description": "UX researcher, user research, investigación de usuarios, UX designer",
         "indeed_keyword": (
             'title:("UX research" or "UX researcher" or "user research" or "user researcher" or '
             '"investigador UX" or "investigadora UX" or "investigación de usuarios" or '
-            '"design researcher" or "research ops" or "usabilidad" or "usability")'
+            '"design researcher" or "research ops" or "usabilidad" or "usability" or '
+            '"UX designer" or "UX/UI designer" or "UI/UX designer" or "UX UI designer" or '
+            '"diseñador UX" or "diseñadora UX" or "diseñador/a UX" or "UX design")'
         ),
         # InfoJobs y Tecnoempleo: la oferta encaja si su título o descripción
         # contiene todas las palabras de alguna de estas búsquedas.
-        "keywords": ["UX researcher", "UX research", "user research", "investigador UX"],
+        "keywords": ["UX researcher", "UX research", "user research", "investigador UX",
+                     "UX designer", "UX/UI designer", "diseñador UX"],
         # Glassdoor: una ejecución por búsqueda y zona.
-        "portal_keywords": ["UX researcher"],
+        "portal_keywords": ["UX researcher", "UX designer"],
         # Michael Page: solo búsquedas que su web reconoce (una sin resultados da error).
         "michaelpage_keywords": [],
         "title_regex": (
             r"ux research|ux researcher|user research|investigador[a]? (de )?(ux|usuarios?)|"
             r"investigacion (de )?usuarios?|design research|research ops|researchops|"
-            r"usabilidad|usability|\bux\b.*\bresearch|research.*\bux\b"
+            r"usabilidad|usability|\bux\b.*\bresearch|research.*\bux\b|"
+            # UX Design: el título debe nombrar UX (no basta "UI" o "diseñador gráfico").
+            r"\bux\b.*\b(design|designer|disenador[a]?|diseno)\b|"
+            r"\b(design|designer|disenador[a]?|diseno)\b.*\bux\b|user experience design"
         ),
     },
     "responsible-ai": {

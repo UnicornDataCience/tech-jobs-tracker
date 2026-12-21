@@ -189,9 +189,45 @@ def dedupe_key(job: dict) -> str:
     title = re.sub(r"[^a-z0-9]", "", normalize(job["title"]))
     company = normalize(job.get("company", ""))
     # "EPAM Systems, Inc." y "EPAM Systems" son la misma empresa.
-    company = re.sub(r"[,.]?\s*\b(inc|s\.?l\.?u?|s\.?a\.?u?|ltd|llc|gmbh|corp)\b\.?", "", company)
+    # "Sage Software, Inc." y "Sage", "Bayer Corporation" y "Bayer" también.
+    company = re.sub(r"[,.]?\s*\b(inc|s\.?l\.?u?|s\.?a\.?u?|ltd|llc|gmbh|ag|plc|corp|corporation|"
+                     r"company|co|group|grupo|holdings?|software|spain|espana)\b\.?", "", company)
     company = re.sub(r"[^a-z0-9]", "", company)
     return f"{title}|{company}"
+
+
+# Si una oferta aparece en varios portales se muestra la de la fuente más fiable
+# (la web de la empresa primero; Glassdoor, que suele ser un agregador, al final).
+SOURCE_PRIORITY = ["Web de la empresa", "InfoJobs", "Tecnoempleo", "Indeed", "Michael Page", "Glassdoor"]
+
+
+def source_rank(job: dict) -> int:
+    src = job.get("source", "")
+    return SOURCE_PRIORITY.index(src) if src in SOURCE_PRIORITY else len(SOURCE_PRIORITY)
+
+
+def dedupe_jobs(jobs: list[dict]) -> list[dict]:
+    """Quita duplicados (misma clave) quedándose con la fuente preferida."""
+    best: dict[str, dict] = {}
+    for job in jobs:
+        key = dedupe_key(job)
+        if key not in best or source_rank(job) < source_rank(best[key]):
+            if key in best:
+                job["first_seen"] = min(job.get("first_seen", ""), best[key].get("first_seen", "")) or job.get("first_seen")
+            best[key] = job
+    return list(best.values())
+
+
+def rekey_tracking(tracking: dict) -> dict:
+    """Recalcula las claves del registro (si cambia dedupe_key). Si dos entradas
+    coinciden, gana la cerrada: una oferta caducada no debe volver."""
+    out: dict[str, dict] = {}
+    for entry in tracking.values():
+        key = dedupe_key(entry)
+        cur = out.get(key)
+        if cur is None or (cur.get("status") == ACTIVE and entry.get("status") != ACTIVE):
+            out[key] = entry
+    return out
 
 
 def load_jobs() -> list[dict]:
@@ -220,7 +256,7 @@ RETIRED = "retirada"
 def load_tracking() -> dict[str, dict]:
     if not TRACKING_FILE.exists():
         return {}
-    return json.loads(TRACKING_FILE.read_text(encoding="utf-8"))
+    return rekey_tracking(json.loads(TRACKING_FILE.read_text(encoding="utf-8")))
 
 
 def save_tracking(tracking: dict[str, dict]) -> None:
@@ -293,7 +329,7 @@ def merge_jobs(existing: list[dict], new: list[dict], tracking: dict,
             if job.get("tracked") and (job.get("published") or job.get("first_seen", "")) >= listing_cutoff:
                 job["last_seen"] = iso
     closed_urls = {e["url"] for e in tracking.values() if e.get("status") != ACTIVE}
-    by_key: dict[str, dict] = {dedupe_key(j): j for j in existing}
+    by_key: dict[str, dict] = {dedupe_key(j): j for j in dedupe_jobs(existing)}
     stats = {"nuevas": 0, "ya_cargadas": 0, "bloqueadas": 0, "retiradas": 0}
     for job in new:
         key = dedupe_key(job)
@@ -307,6 +343,10 @@ def merge_jobs(existing: list[dict], new: list[dict], tracking: dict,
             stats["nuevas"] += 1
         job["last_seen"] = iso
         job["first_seen"] = old["first_seen"] if old else tracking.get(key, {}).get("first_seen", iso)
+        # La misma oferta en otro portal: se queda la versión de la fuente preferida.
+        if old and source_rank(old) < source_rank(job):
+            old["last_seen"] = iso
+            continue
         by_key[key] = job
     cutoff = (today - timedelta(days=config.MAX_AGE_DAYS)).isoformat()
     kept, stale = [], []

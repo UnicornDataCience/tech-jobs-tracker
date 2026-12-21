@@ -39,7 +39,8 @@ python scraper/render_pages.py           # generar index.html
 - Solo se guardan ofertas publicadas en los últimos 14 días (`POSTED_WITHIN_DAYS`).
 - Las ofertas se **acumulan** entre ejecuciones en `scraper/data/jobs.json`. Una oferta que no vuelve a aparecer en 21 días se retira.
 - **Registro de seguimiento** (`scraper/data/seguimiento.json`): guarda cada oferta que ha pasado por el listado y su estado
-  (`activa`, `caducada` o `retirada`). Una oferta ya cargada no se duplica (misma clave título + empresa, aunque venga de otro portal)
+  (`activa`, `caducada` o `retirada`). Una oferta ya cargada no se duplica (misma clave título + empresa, aunque venga de otro portal; se ignoran sufijos como "Inc.", "Group" o "Software" y se muestra
+  la versión de la fuente preferida: web de la empresa, InfoJobs, Tecnoempleo, Indeed, Michael Page y por último Glassdoor)
   y una caducada o retirada no vuelve a entrar aunque un portal la siga devolviendo.
 - `prune_expired.py` visita cada enlace: si el portal responde 404/410 o dice que la oferta está cerrada, la quita y la marca como
   `caducada`. Indeed e InfoJobs bloquean estas comprobaciones automáticas.
