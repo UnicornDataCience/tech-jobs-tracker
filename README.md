@@ -39,7 +39,8 @@ python scraper/render_pages.py           # generar index.html
 - Solo se guardan ofertas publicadas en los últimos 14 días (`POSTED_WITHIN_DAYS`).
 - Las ofertas se **acumulan** entre ejecuciones en `scraper/data/jobs.json`. Una oferta que no vuelve a aparecer en 21 días se retira.
 - **Registro de seguimiento** (`scraper/data/seguimiento.json`): guarda cada oferta que ha pasado por el listado y su estado
-  (`activa`, `caducada` o `retirada`). Una oferta ya cargada no se duplica (misma clave título + empresa, aunque venga de otro portal; se ignoran sufijos como "Inc.", "Group" o "Software" y se muestra
+  (`activa`, `caducada` o `retirada`). Una oferta ya cargada no se duplica (misma clave título + empresa, aunque venga de otro portal; se ignoran sufijos como "Inc.", "Group" o "Software",
+  también cuentan como la misma dos ofertas con igual título y texto casi idéntico aunque cambie el nombre de la empresa, y se muestra
   la versión de la fuente preferida: web de la empresa, InfoJobs, Tecnoempleo, Indeed, Michael Page y por último Glassdoor)
   y una caducada o retirada no vuelve a entrar aunque un portal la siga devolviendo.
 - `prune_expired.py` visita cada enlace: si el portal responde 404/410 o dice que la oferta está cerrada, la quita y la marca como
@@ -71,15 +72,15 @@ Todo está en [`scraper/config.py`](scraper/config.py):
 | Portal | Actor de Apify | Ejecuciones por pasada |
 | :--- | :--- | :--- |
 | Indeed | [`nice_dev/indeed-jobs-scraper`](https://apify.com/nice_dev/indeed-jobs-scraper) | 2 (zonas + remoto, todas las búsquedas en cada una) |
-| InfoJobs | [`nomad-agent/infojobs-scraper`](https://apify.com/nomad-agent/infojobs-scraper) | 4 (zonas + remoto, en bloques de 20 búsquedas) |
-| Tecnoempleo | [`nomad-agent/tecnoempleo-scraper`](https://apify.com/nomad-agent/tecnoempleo-scraper) | 4 (igual que InfoJobs) |
-| Glassdoor | [`kaix/glassdoor-jobs-scraper`](https://apify.com/kaix/glassdoor-jobs-scraper) | 60 (una por búsqueda y ciudad o remoto) |
+| InfoJobs | [`crawloop/infojobs-jobs-scraper`](https://apify.com/crawloop/infojobs-jobs-scraper) | 2 (zonas + remoto, todas las búsquedas en cada una) |
+| Tecnoempleo | [`nomad-agent/tecnoempleo-scraper`](https://apify.com/nomad-agent/tecnoempleo-scraper) | 6 (zonas + remoto, en bloques de 20 búsquedas) |
+| Glassdoor | [`kaix/glassdoor-jobs-scraper`](https://apify.com/kaix/glassdoor-jobs-scraper) | 70 (una por búsqueda y ciudad o remoto) |
 | Michael Page | [`shahidirfan/Michaelpage-Jobs-Scraper`](https://apify.com/shahidirfan/Michaelpage-Jobs-Scraper) | 7 (una por búsqueda, toda España) |
 
 Las búsquedas de cada perfil están en `PROFILES`: `indeed_keyword` (Indeed, troceada en búsquedas de menos de 200 caracteres),
-`keywords` (InfoJobs y Tecnoempleo), `portal_keywords` (Glassdoor) y `michaelpage_keywords` (Michael Page: solo términos
+`infojobs_keywords` (InfoJobs, 20 ofertas como mucho por búsqueda), `keywords` (Tecnoempleo), `portal_keywords` (Glassdoor) y `michaelpage_keywords` (Michael Page: solo términos
 que su web reconoce; una búsqueda sin resultados cuenta como 0 ofertas). Los actores cobran sobre todo por oferta devuelta; para gastar menos,
-baja los `*_MAX_ITEMS` o desactiva portales en `SOURCES_ENABLED`. Usa `--plan` para ver el detalle. Una pasada completa cuesta unos **0,40–0,50 $**
+baja los `*_MAX_ITEMS` o desactiva portales en `SOURCES_ENABLED`. Usa `--plan` para ver el detalle. Una pasada completa cuesta unos **1 $** (InfoJobs es el más caro: hasta 0,75 $)
 y tarda 20–30 minutos. El plan gratuito de Apify admite 5 ejecuciones a la vez: el script lanza 4 y, si Apify
 rechaza alguna por ese límite, espera y la reintenta.
 

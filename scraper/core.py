@@ -8,6 +8,7 @@ import re
 import sys
 import unicodedata
 from datetime import date, timedelta
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -191,7 +192,8 @@ def dedupe_key(job: dict) -> str:
     # "EPAM Systems, Inc." y "EPAM Systems" son la misma empresa.
     # "Sage Software, Inc." y "Sage", "Bayer Corporation" y "Bayer" también.
     company = re.sub(r"[,.]?\s*\b(inc|s\.?l\.?u?|s\.?a\.?u?|ltd|llc|gmbh|ag|plc|corp|corporation|"
-                     r"company|co|group|grupo|holdings?|software|spain|espana)\b\.?", "", company)
+                     r"company|co|group|grupo|holdings?|software|spain|espana|limited|llp|n\.?v|s\.?r\.?l|"
+                     r"consulting|systems|automation)\b\.?", "", company)
     company = re.sub(r"[^a-z0-9]", "", company)
     return f"{title}|{company}"
 
@@ -215,7 +217,23 @@ def dedupe_jobs(jobs: list[dict]) -> list[dict]:
             if key in best:
                 job["first_seen"] = min(job.get("first_seen", ""), best[key].get("first_seen", "")) or job.get("first_seen")
             best[key] = job
-    return list(best.values())
+    # Misma oferta con otro nombre de empresa ("BBVA" y "Banco Bilbao Vizcaya
+    # Argentaria"): mismo título y descripción casi idéntica.
+    by_title: dict[str, list[dict]] = {}
+    for job in sorted(best.values(), key=source_rank):
+        same = by_title.setdefault(normalize(job["title"]), [])
+        twin = next((k for k in same if _same_text(k, job)), None)
+        if twin:
+            twin["first_seen"] = min(twin["first_seen"], job["first_seen"])
+            twin["last_seen"] = max(twin["last_seen"], job["last_seen"])
+        else:
+            same.append(job)
+    return [job for same in by_title.values() for job in same]
+
+
+def _same_text(a: dict, b: dict) -> bool:
+    x, y = a.get("description") or "", b.get("description") or ""
+    return min(len(x), len(y)) >= 200 and SequenceMatcher(None, x, y, autojunk=False).ratio() >= 0.9
 
 
 def rekey_tracking(tracking: dict) -> dict:
@@ -352,6 +370,10 @@ def merge_jobs(existing: list[dict], new: list[dict], tracking: dict,
     kept, stale = [], []
     for job in by_key.values():
         (kept if job.get("last_seen", "") >= cutoff else stale).append(job)
+    unique = dedupe_jobs(kept)
+    ids = {id(j) for j in unique}
+    close_jobs(tracking, [j for j in kept if id(j) not in ids], RETIRED, "duplicada de otra oferta", today)
+    kept = unique
     close_jobs(tracking, stale, RETIRED, f"sin aparecer en {config.MAX_AGE_DAYS} días", today)
     for job in kept:
         track(tracking, job, ACTIVE, iso)

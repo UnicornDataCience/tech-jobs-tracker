@@ -107,8 +107,31 @@ def _indeed_runs() -> list[dict]:
     return runs
 
 
+def _infojobs_runs() -> list[dict]:
+    """InfoJobs: todas las búsquedas en una ejecución por zonas y otra en remoto."""
+    queries = list(dict.fromkeys(q for k in config.INFOJOBS_PROFILE_ORDER
+                                 for q in config.PROFILES[k]["infojobs_keywords"]))
+    days = config.POSTED_WITHIN_DAYS
+    base = {
+        "searchKeywords": queries,
+        # La web solo admite 24 h, 7 o 15 días.
+        "sinceDate": "_24_HOURS" if days <= 1 else "_7_DAYS" if days <= 7 else "_15_DAYS",
+        "sortBy": "RELEVANCE",
+        "maxPages": 1,   # 20 ofertas por búsqueda
+        "maxItems": config.INFOJOBS_MAX_ITEMS,
+        "proxyConfiguration": {"useApifyProxy": False},
+    }
+    # El actor solo entiende provincias, no comunidades autónomas.
+    zones = [z for loc in config.LOCATIONS for z in loc["inventory_locations"] if z != "Andalucía"]
+    return [
+        {"name": "infojobs_zonas", "source": "infojobs", "payload": {**base, "locations": zones}},
+        {"name": f"infojobs_{config.REMOTE['key']}", "source": "infojobs",
+         "payload": {**base, "workMode": "remote"}},
+    ]
+
+
 def _inventory_runs(source: str, max_items: int) -> list[dict]:
-    """InfoJobs y Tecnoempleo: mismo formato de entrada (actores de nomad-agent)."""
+    """Tecnoempleo (actor de nomad-agent)."""
     queries = list(dict.fromkeys(q for p in config.PROFILES.values() for q in p["keywords"]))
     chunks = _chunks(queries, INVENTORY_MAX_QUERIES)
     zones = [z for loc in config.LOCATIONS for z in loc["inventory_locations"]]
@@ -177,7 +200,7 @@ def build_runs() -> list[dict]:
     if enabled.get("indeed"):
         runs += _indeed_runs()
     if enabled.get("infojobs"):
-        runs += _inventory_runs("infojobs", config.INFOJOBS_MAX_ITEMS)
+        runs += _infojobs_runs()
     if enabled.get("tecnoempleo"):
         runs += _inventory_runs("tecnoempleo", config.TECNOEMPLEO_MAX_ITEMS)
     if enabled.get("glassdoor"):
@@ -307,8 +330,22 @@ def _indeed(item: dict) -> dict:
     }
 
 
+def _infojobs(item: dict) -> dict:
+    """InfoJobs (crawloop). Ojo: "province" repite las provincias buscadas, no la de la oferta."""
+    return {
+        "title": core.text_of(item.get("title")),
+        "company": core.text_of(item.get("employer")),
+        "location": core.text_of(item.get("city")) or core.text_of(item.get("location")),
+        "url": core.text_of(item.get("url")),
+        "salary": core.text_of(item.get("salaryNote")),
+        "published": _date(item.get("publishedAt")),
+        "description": core.text_of(item.get("description")),
+        "remote_hint": {"remote": "remote", "hybrid": "hybrid"}.get(item.get("workMode"), ""),
+    }
+
+
 def _inventory(item: dict) -> dict:
-    """InfoJobs y Tecnoempleo (actores de nomad-agent, formato común)."""
+    """Tecnoempleo (actor de nomad-agent)."""
     work_type = core.text_of(item.get("workType"))
     return {
         "title": core.text_of(item.get("title")),
@@ -359,7 +396,7 @@ def _michaelpage(item: dict) -> dict:
 
 PARSERS = {
     "indeed": (_indeed, "Indeed"),
-    "infojobs": (_inventory, "InfoJobs"),
+    "infojobs": (_infojobs, "InfoJobs"),
     "tecnoempleo": (_inventory, "Tecnoempleo"),
     "glassdoor": (_glassdoor, "Glassdoor"),
     "michaelpage": (_michaelpage, "Michael Page"),
